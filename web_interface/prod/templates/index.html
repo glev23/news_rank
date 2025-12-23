@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}NewsRank - Вход в систему{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<!-- Навигационная панель -->
+<nav class="demo-nav">
+    <div class="nav-links">
+        <a href="{{ url_for('main.index') }}" class="active">Вход</a>
+        <a href="{{ url_for('main.register_page') }}">Регистрация</a>
+        <a href="{{ url_for('main.reset_page') }}">Сброс пароля</a>
+        <a href="{{ url_for('main.dashboard') }}">Главная</a>
+        <a href="{{ url_for('main.results') }}">Результаты</a>
+        <a href="{{ url_for('main.history') }}">История</a>
+        <a href="{{ url_for('main.analytics') }}">Аналитика</a>
+        <a href="{{ url_for('main.about') }}">О проекте</a>
+    </div>
+</nav>
+
+<!-- Контент -->
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="logo">
+            <i class="fas fa-newspaper neon-icon"></i>
+            <h1 class="neon-text">NewsRank</h1>
+            <p class="subtitle">ML-powered news intelligence</p>
+        </div>
+
+        <form class="auth-form" id="loginForm">
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Email
+                </label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i>
+                    Пароль
+                </label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-options">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="remember">
+                    <span class="checkmark"></span>
+                    Запомнить меня
+                </label>
+                <a href="{{ url_for('main.reset_page') }}" class="link-neon">Забыли пароль?</a>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                <span>Войти</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="auth-divider">
+                <span>или</span>
+            </div>
+
+            <div class="social-auth">
+                <button type="button" class="btn-social">
+                    <i class="fab fa-google"></i>
+                </button>
+                <button type="button" class="btn-social">
+                    <i class="fab fa-github"></i>
+                </button>
+                <button type="button" class="btn-social">
+                    <i class="fab fa-microsoft"></i>
+                </button>
+            </div>
+
+            <p class="auth-footer">
+                Нет аккаунта? <a href="{{ url_for('main.register_page') }}" class="link-neon">Зарегистрируйтесь</a>
+            </p>
+        </form>
+    </div>
+
+    <!-- Статистика -->
+    <div class="stats-grid-simple">
+        <div class="stat-card-simple">
+            <i class="fas fa-newspaper"></i>
+            <div class="stat-value">120K+</div>
+            <div class="stat-label">Новостей</div>
+        </div>
+        <div class="stat-card-simple">
+            <i class="fas fa-brain"></i>
+            <div class="stat-value">28</div>
+            <div class="stat-label">ML Моделей</div>
+        </div>
+        <div class="stat-card-simple">
+            <i class="fas fa-chart-line"></i>
+            <div class="stat-value">92%</div>
+            <div class="stat-label">Точность</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    try {
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({email, password})
+        });
+        
+        const data = await response.json();
+        if (response.ok) {
+            localStorage.setItem('access_token', data.access_token);
+            window.location.href = '{{ url_for("main.dashboard") }}';
+        } else {
+            alert(data.error || 'Ошибка входа');
+        }
+    } catch (error) {
+        alert('Ошибка подключения к серверу');
+    }
+});
+</script>
+{% endblock %}
+

@@ -1,0 +1,130 @@
+# DVC Pipeline для NewsRank проекта
+# Этот файл определяет stages для воспроизводимого ML pipeline
+
+stages:
+  # ============================================================
+  # STAGE 1: Предобработка данных
+  # ============================================================
+  preprocess:
+    cmd: python scripts/data_processing/preprocess_data.py
+    deps:
+      - data/raw/ag_news/train.csv
+      - data/raw/ag_news/test.csv
+      - src/data/preprocessors.py
+    params:
+      - preprocessing.lowercase
+      - preprocessing.remove_urls
+      - preprocessing.remove_punctuation
+    outs:
+      - data/processed/cleaned/train_cleaned.csv
+      - data/processed/cleaned/test_cleaned.csv
+      - data/processed/cleaned/combined_cleaned.csv
+    metrics:
+      - data/processed/preprocessing_stats.json:
+          cache: false
+
+  # ============================================================
+  # STAGE 2: Генерация TF-IDF эмбеддингов
+  # ============================================================
+  embeddings_tfidf:
+    cmd: python scripts/data_processing/generate_embeddings.py --type tfidf
+    deps:
+      - data/processed/cleaned/train_cleaned.csv
+      - data/processed/cleaned/test_cleaned.csv
+      - src/models/embeddings/tfidf_embeddings.py
+    params:
+      - embeddings.tfidf.max_features
+      - embeddings.tfidf.ngram_range
+    outs:
+      - data/processed/embeddings/tfidf/train_embeddings.npy
+      - data/processed/embeddings/tfidf/test_embeddings.npy
+      - data/processed/embeddings/tfidf/vectorizer.pkl
+
+  # ============================================================
+  # STAGE 3: Генерация Word2Vec эмбеддингов
+  # ============================================================
+  embeddings_word2vec:
+    cmd: python scripts/data_processing/generate_embeddings.py --type word2vec
+    deps:
+      - data/processed/cleaned/train_cleaned.csv
+      - data/processed/cleaned/test_cleaned.csv
+      - src/models/embeddings/word2vec_embeddings.py
+    params:
+      - embeddings.word2vec.vector_size
+      - embeddings.word2vec.window
+    outs:
+      - data/processed/embeddings/word2vec/train_embeddings.npy
+      - data/processed/embeddings/word2vec/test_embeddings.npy
+      - data/processed/embeddings/word2vec/model.pkl
+
+  # ============================================================
+  # STAGE 4: Генерация FastText эмбеддингов
+  # ============================================================
+  embeddings_fasttext:
+    cmd: python scripts/data_processing/generate_embeddings.py --type fasttext
+    deps:
+      - data/processed/cleaned/train_cleaned.csv
+      - data/processed/cleaned/test_cleaned.csv
+      - src/models/embeddings/fasttext_embeddings.py
+    params:
+      - embeddings.fasttext.vector_size
+      - embeddings.fasttext.window
+    outs:
+      - data/processed/embeddings/fasttext/train_embeddings.npy
+      - data/processed/embeddings/fasttext/test_embeddings.npy
+      - data/processed/embeddings/fasttext/model.pkl
+
+  # ============================================================
+  # STAGE 5: Генерация BERT эмбеддингов
+  # ============================================================
+  embeddings_bert:
+    cmd: python scripts/data_processing/generate_embeddings.py --type bert
+    deps:
+      - data/processed/cleaned/train_cleaned.csv
+      - data/processed/cleaned/test_cleaned.csv
+      - src/models/embeddings/bert_embeddings.py
+    params:
+      - embeddings.bert.model_name
+      - embeddings.bert.max_length
+    outs:
+      - data/processed/embeddings/bert/train_embeddings.npy
+      - data/processed/embeddings/bert/test_embeddings.npy
+
+  # ============================================================
+  # STAGE 6: Обучение классификаторов
+  # ============================================================
+  train_classifiers:
+    cmd: python scripts/training/train_all_models.py
+    deps:
+      - data/processed/embeddings/tfidf/train_embeddings.npy
+      - data/processed/embeddings/word2vec/train_embeddings.npy
+      - data/processed/embeddings/bert/train_embeddings.npy
+      - src/models/classification/
+    params:
+      - training.models
+      - training.random_state
+      - training.test_size
+    outs:
+      - models/saved/
+    metrics:
+      - experiments/reports/training_metrics.json:
+          cache: false
+
+  # ============================================================
+  # STAGE 7: Оценка моделей
+  # ============================================================
+  evaluate:
+    cmd: python scripts/evaluation/evaluate_all.py
+    deps:
+      - models/saved/
+      - data/processed/embeddings/
+    metrics:
+      - experiments/reports/evaluation_results.json:
+          cache: false
+      - experiments/reports/classification_results.csv:
+          cache: false
+
+# ============================================================
+# ПАРАМЕТРЫ (будут в params.yaml)
+# ============================================================
+

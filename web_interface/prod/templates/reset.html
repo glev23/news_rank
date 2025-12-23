@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}NewsRank - Сброс пароля{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<!-- Навигационная панель -->
+    <nav class="demo-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('main.index') }}">Вход</a>
+            <a href="{{ url_for('main.register_page') }}">Регистрация</a>
+            <a href="{{ url_for('main.reset_page') }}" class="active">Сброс пароля</a>
+            <a href="{{ url_for('main.dashboard') }}">Главная</a>
+            <a href="{{ url_for('main.results') }}">Результаты</a>
+            <a href="{{ url_for('main.history') }}">История</a>
+            <a href="{{ url_for('main.analytics') }}">Аналитика</a>
+            <a href="{{ url_for('main.about') }}">О проекте</a>
+        </div>
+    </nav>
+
+    <!-- Анимированный фон -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Контент -->
+    <div class="auth-container">
+        <div class="auth-card reset-card">
+            <div class="logo">
+                <i class="fas fa-key neon-icon"></i>
+                <h1 class="neon-text">Сброс пароля</h1>
+                <p class="subtitle">Мы отправим инструкции на ваш email</p>
+            </div>
+
+            <form class="auth-form" onsubmit="event.preventDefault(); showSuccess()">
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        Email
+                    </label>
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span>Отправить инструкции</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+
+                <div class="success-message" id="successMessage" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Инструкции отправлены на ваш email!</p>
+                </div>
+
+                <p class="auth-footer">
+                    Вспомнили пароль? <a href="{{ url_for('main.index') }}" class="link-neon">Войти</a>
+                </p>
+            </form>
+        </div>
+
+        <!-- Информационные карточки -->
+        <div class="info-cards">
+            <div class="info-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Безопасно</h3>
+                <p>Ваши данные защищены</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3>Быстро</h3>
+                <p>Сброс за 2 минуты</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-headset"></i>
+                <h3>Поддержка</h3>
+                <p>Поможем 24/7</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSuccess() {
+            document.getElementById('successMessage').style.display = 'block';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,181 @@
+# Параметры для DVC Pipeline и ML экспериментов
+# Используется в dvc.yaml
+
+# ============================================================
+# ПАРАМЕТРЫ ПРЕДОБРАБОТКИ
+# ============================================================
+preprocessing:
+  lowercase: true
+  remove_urls: true
+  remove_html: true
+  remove_special_chars: true
+  remove_punctuation: false  # Для BERT может быть полезна пунктуация
+  remove_numbers: false
+  remove_stopwords: true
+  stopwords_language: "english"
+  lemmatization: false  # Опционально
+  min_length: 3  # Минимальная длина слова
+
+# ============================================================
+# ПАРАМЕТРЫ ЭМБЕДДИНГОВ
+# ============================================================
+embeddings:
+  # TF-IDF
+  tfidf:
+    max_features: 10000
+    ngram_range: [1, 2]
+    min_df: 2
+    max_df: 0.95
+    use_idf: true
+    sublinear_tf: true
+  
+  # Word2Vec
+  word2vec:
+    vector_size: 300
+    window: 5
+    min_count: 5
+    workers: 4
+    sg: 0  # 0=CBOW, 1=Skip-gram
+    epochs: 10
+  
+  # FastText
+  fasttext:
+    vector_size: 300
+    window: 5
+    min_count: 5
+    workers: 4
+    sg: 0
+    epochs: 10
+  
+  # BERT
+  bert:
+    model_name: "bert-base-uncased"
+    max_length: 512
+    batch_size: 32
+    use_cls_token: true
+  
+  # Jina
+  jina:
+    model_name: "jinaai/jina-embeddings-v2-base-en"
+    max_length: 512
+    batch_size: 32
+    normalize: true
+  
+  # Multilingual E5
+  multilingual_e5:
+    model_name: "intfloat/multilingual-e5-base"
+    max_length: 512
+    batch_size: 32
+    prefix: "query: "
+    normalize: true
+  
+  # BGE
+  bge:
+    model_name: "BAAI/bge-base-en-v1.5"
+    max_length: 512
+    batch_size: 32
+    normalize: true
+
+# ============================================================
+# ПАРАМЕТРЫ ОБУЧЕНИЯ
+# ============================================================
+training:
+  # Общие параметры
+  random_state: 42
+  test_size: 0.2
+  validation_size: 0.2
+  n_folds: 5  # Для кросс-валидации
+  
+  # Список моделей для обучения
+  models:
+    - logistic_regression
+    - xgboost
+    - lightgbm
+    - catboost
+  
+  # Logistic Regression
+  logistic_regression:
+    max_iter: 500  # Уменьшено для ускорения
+    solver: "liblinear"  # Лучше для sparse матриц
+    class_weight: "balanced"
+    n_jobs: 1  # liblinear не поддерживает параллелизм
+  
+  # XGBoost
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    objective: "multi:softmax"
+    num_class: 4
+    random_state: 42
+    n_jobs: -1
+    early_stopping_rounds: 10
+  
+  # LightGBM
+  lightgbm:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    num_leaves: 31
+    subsample: 0.8
+    colsample_bytree: 0.8
+    objective: "multiclass"
+    num_class: 4
+    random_state: 42
+    n_jobs: -1
+    early_stopping_rounds: 10
+  
+  # CatBoost
+  catboost:
+    iterations: 100
+    depth: 6
+    learning_rate: 0.1
+    loss_function: "MultiClass"
+    classes_count: 4
+    random_state: 42
+    thread_count: -1
+    early_stopping_rounds: 10
+    verbose: 0
+
+# ============================================================
+# ПАРАМЕТРЫ ОЦЕНКИ
+# ============================================================
+evaluation:
+  metrics:
+    - accuracy
+    - f1_macro
+    - f1_weighted
+    - precision_macro
+    - precision_weighted
+    - recall_macro
+    - recall_weighted
+  
+  # Сохранение результатов
+  save_confusion_matrix: true
+  save_classification_report: true
+  save_predictions: true
+  
+  # Анализ ошибок
+  top_errors: 50  # Количество примеров ошибок для анализа
+
+# ============================================================
+# MLFLOW ПАРАМЕТРЫ
+# ============================================================
+mlflow:
+  tracking_uri: "postgresql://postgres:postgres@localhost:5499/mlflow_db"
+  experiment_name: "NewsRank_Classification"
+  artifact_location: "./mlruns"
+  log_models: true
+  log_artifacts: true
+  
+# ============================================================
+# ВИЗУАЛИЗАЦИИ
+# ============================================================
+visualization:
+  style: "mplcyberpunk"
+  dpi: 300
+  figsize: [12, 8]
+  save_format: ["png", "svg"]
+

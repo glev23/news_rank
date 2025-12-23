@@ -1,0 +1,67 @@
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: newsrank_web_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-newsrank_web}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    networks:
+      - newsrank_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Flask Web Application
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: newsrank_web_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Переопределяем DATABASE_URL для Docker (используем имя сервиса db вместо localhost)
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-newsrank_web}
+    ports:
+      - "3000:5000"  # Внешний порт 3000 -> внутренний 5000
+    volumes:
+      - ./app:/app/app
+      - ./static:/app/static
+      - ./templates:/app/templates
+      - ./models:/app/models
+      - ./config:/app/config
+      - ./migrations:/app/migrations
+      - ./alembic.ini:/app/alembic.ini
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - newsrank_network
+    command: >
+      sh -c "
+        echo 'Waiting for database...';
+        sleep 5;
+        echo 'Running migrations...';
+        flask db upgrade;
+        echo 'Starting application...';
+        gunicorn --bind 0.0.0.0:5000 --workers 4 --timeout 120 app.main:app
+      "
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  newsrank_network:
+    driver: bridge
+

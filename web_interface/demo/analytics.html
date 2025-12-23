@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитика - NewsRank</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-nav">
+        <a href="dashboard.html">Классификация</a>
+        <a href="results.html">Результаты</a>
+        <a href="history.html">История</a>
+        <a href="analytics.html" class="active">Аналитика</a>
+        <a href="about.html">О проекте</a>
+    </div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="neon-icon">📊</div>
+                <h1>NewsRank</h1>
+                <p class="subtitle">ML Analytics</p>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="dashboard.html">
+                    <span>🏠</span>
+                    Классификация
+                </a>
+                <a href="results.html">
+                    <span>📈</span>
+                    Результаты
+                </a>
+                <a href="history.html">
+                    <span>📜</span>
+                    История
+                </a>
+                <a href="analytics.html" class="active">
+                    <span>📊</span>
+                    Аналитика
+                </a>
+                <a href="about.html">
+                    <span>ℹ️</span>
+                    О проекте
+                </a>
+                <a href="index.html" style="margin-top: auto;">
+                    <span>🚪</span>
+                    Выход
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2>Аналитика моделей</h2>
+                <div class="user-info">
+                    <span class="user-avatar">👤</span>
+                    <span>Пользователь</span>
+                </div>
+            </header>
+
+            <div class="analytics-grid">
+                <!-- Модели для сравнения -->
+                <div class="card analytics-card full-width">
+                    <h3>Сравнение моделей классификации</h3>
+                    <div class="models-comparison">
+                        <div class="model-bar">
+                            <div class="model-info">
+                                <span class="model-name">CatBoost + BERT</span>
+                                <span class="model-score">96.8%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 96.8%; background: linear-gradient(90deg, #00f5ff, #00d4ff);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="model-bar">
+                            <div class="model-info">
+                                <span class="model-name">XGBoost + Jina</span>
+                                <span class="model-score">95.2%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 95.2%; background: linear-gradient(90deg, #ff00ff, #ff44ff);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="model-bar">
+                            <div class="model-info">
+                                <span class="model-name">LightGBM + E5</span>
+                                <span class="model-score">94.5%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 94.5%; background: linear-gradient(90deg, #00ff00, #44ff44);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="model-bar">
+                            <div class="model-info">
+                                <span class="model-name">LogReg + TF-IDF</span>
+                                <span class="model-score">89.3%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 89.3%; background: linear-gradient(90deg, #ffff00, #ffcc00);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="model-bar">
+                            <div class="model-info">
+                                <span class="model-name">LogReg + Word2Vec</span>
+                                <span class="model-score">87.1%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 87.1%; background: linear-gradient(90deg, #ff6600, #ff8800);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Метрики -->
+                <div class="card analytics-card">
+                    <h3>Ключевые метрики</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-value neon-text-cyan">96.8%</div>
+                            <div class="metric-label">Accuracy</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value neon-text-pink">95.9%</div>
+                            <div class="metric-label">F1-Score</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value neon-text-green">96.2%</div>
+                            <div class="metric-label">Precision</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value neon-text-yellow">95.6%</div>
+                            <div class="metric-label">Recall</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Производительность -->
+                <div class="card analytics-card">
+                    <h3>Производительность</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-value neon-text-cyan">12ms</div>
+                            <div class="metric-label">Inference Time</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value neon-text-pink">256MB</div>
+                            <div class="metric-label">Memory Usage</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value neon-text-green">1,247</div>
+                            <div class="metric-label">Запросов сегодня</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value neon-text-yellow">99.9%</div>
+                            <div class="metric-label">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Распределение по категориям -->
+                <div class="card analytics-card full-width">
+                    <h3>Распределение классификаций</h3>
+                    <div class="category-distribution">
+                        <div class="category-bar">
+                            <div class="category-info">
+                                <span class="category-name">🌍 World</span>
+                                <span class="category-count">342 новости</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%; background: linear-gradient(90deg, #00f5ff, #0088ff);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="category-bar">
+                            <div class="category-info">
+                                <span class="category-name">⚽ Sports</span>
+                                <span class="category-count">289 новостей</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%; background: linear-gradient(90deg, #ff00ff, #cc00ff);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="category-bar">
+                            <div class="category-info">
+                                <span class="category-name">💼 Business</span>
+                                <span class="category-count">256 новостей</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 64%; background: linear-gradient(90deg, #00ff00, #00cc00);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="category-bar">
+                            <div class="category-info">
+                                <span class="category-name">💻 Sci/Tech</span>
+                                <span class="category-count">360 новостей</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%; background: linear-gradient(90deg, #ffff00, #ffaa00);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrix визуализация -->
+                <div class="card analytics-card full-width">
+                    <h3>Confusion Matrix (CatBoost + BERT)</h3>
+                    <div class="confusion-matrix">
+                        <div class="matrix-row">
+                            <div class="matrix-label">World</div>
+                            <div class="matrix-cell high">972</div>
+                            <div class="matrix-cell low">12</div>
+                            <div class="matrix-cell low">8</div>
+                            <div class="matrix-cell low">8</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-label">Sports</div>
+                            <div class="matrix-cell low">15</div>
+                            <div class="matrix-cell high">965</div>
+                            <div class="matrix-cell low">11</div>
+                            <div class="matrix-cell low">9</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-label">Business</div>
+                            <div class="matrix-cell low">18</div>
+                            <div class="matrix-cell low">14</div>
+                            <div class="matrix-cell high">952</div>
+                            <div class="matrix-cell low">16</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-label">Sci/Tech</div>
+                            <div class="matrix-cell low">10</div>
+                            <div class="matrix-cell low">13</div>
+                            <div class="matrix-cell low">19</div>
+                            <div class="matrix-cell high">958</div>
+                        </div>
+                        <div class="matrix-labels">
+                            <div class="matrix-label">World</div>
+                            <div class="matrix-label">Sports</div>
+                            <div class="matrix-label">Business</div>
+                            <div class="matrix-label">Sci/Tech</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Метрики ранжирования -->
+                <div class="card analytics-card">
+                    <h3>Метрики ранжирования</h3>
+                    <div class="ranking-metrics">
+                        <div class="ranking-item">
+                            <span class="ranking-label">NDCG@10</span>
+                            <span class="ranking-value neon-text-cyan">0.924</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="ranking-label">MAP</span>
+                            <span class="ranking-value neon-text-pink">0.891</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="ranking-label">MRR</span>
+                            <span class="ranking-value neon-text-green">0.913</span>
+                        </div>
+                        <div class="ranking-item">
+                            <span class="ranking-label">Precision@5</span>
+                            <span class="ranking-value neon-text-yellow">0.886</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Эмбеддинги -->
+                <div class="card analytics-card">
+                    <h3>Сравнение эмбеддингов</h3>
+                    <div class="embedding-comparison">
+                        <div class="embedding-item">
+                            <span class="embedding-name">BERT</span>
+                            <span class="embedding-score neon-text-cyan">94.2%</span>
+                        </div>
+                        <div class="embedding-item">
+                            <span class="embedding-name">Jina</span>
+                            <span class="embedding-score neon-text-pink">93.8%</span>
+                        </div>
+                        <div class="embedding-item">
+                            <span class="embedding-name">E5</span>
+                            <span class="embedding-score neon-text-green">92.5%</span>
+                        </div>
+                        <div class="embedding-item">
+                            <span class="embedding-name">BGE</span>
+                            <span class="embedding-score neon-text-yellow">91.9%</span>
+                        </div>
+                        <div class="embedding-item">
+                            <span class="embedding-name">FastText</span>
+                            <span class="embedding-score">86.3%</span>
+                        </div>
+                        <div class="embedding-item">
+                            <span class="embedding-name">Word2Vec</span>
+                            <span class="embedding-score">84.7%</span>
+                        </div>
+                        <div class="embedding-item">
+                            <span class="embedding-name">TF-IDF</span>
+                            <span class="embedding-score">81.2%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+

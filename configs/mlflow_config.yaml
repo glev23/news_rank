@@ -1,0 +1,236 @@
+# MLflow Configuration для NewsRank проекта
+
+# ============================================================
+# TRACKING SERVER НАСТРОЙКИ
+# ============================================================
+tracking:
+  # Backend store (PostgreSQL для хранения метрик и параметров)
+  backend_store_uri: "postgresql://postgres:postgres@localhost:5499/mlflow_db"
+  
+  # Artifact store (локальное хранилище для моделей и артефактов)
+  default_artifact_root: "./mlruns"
+  
+  # Альтернативный artifact store (можно использовать S3, Azure, GCS)
+  # artifact_root: "s3://my-mlflow-bucket/artifacts"
+  # artifact_root: "gs://my-mlflow-bucket/artifacts"
+  
+  # Host и port для MLflow UI
+  host: "127.0.0.1"
+  port: 5000
+  
+  # Количество workers для сервера
+  workers: 1
+
+# ============================================================
+# ЭКСПЕРИМЕНТЫ
+# ============================================================
+experiments:
+  # Основной эксперимент для классификации
+  classification:
+    name: "NewsRank_Classification"
+    description: "AG News classification with multiple models and embeddings"
+    tags:
+      - "classification"
+      - "news"
+      - "ag_news"
+      - "stage_1"
+  
+  # Эксперимент для эмбеддингов
+  embeddings:
+    name: "NewsRank_Embeddings"
+    description: "Testing different embedding techniques"
+    tags:
+      - "embeddings"
+      - "feature_engineering"
+  
+  # Эксперимент для гиперпараметров
+  hyperparameter_tuning:
+    name: "NewsRank_HPO"
+    description: "Hyperparameter optimization"
+    tags:
+      - "hpo"
+      - "optimization"
+
+# ============================================================
+# ЛОГИРОВАНИЕ
+# ============================================================
+logging:
+  # Автоматическое логирование
+  autolog:
+    enabled: true
+    log_input_examples: true
+    log_model_signatures: true
+    log_models: true
+    disable_for_unsupported_versions: false
+    exclusive: false
+    
+  # Параметры для логирования
+  log_params: true
+  log_metrics: true
+  log_artifacts: true
+  log_system_metrics: true
+  
+  # Метрики для отслеживания
+  metrics:
+    - "accuracy"
+    - "f1_macro"
+    - "f1_weighted"
+    - "precision_macro"
+    - "precision_weighted"
+    - "recall_macro"
+    - "recall_weighted"
+    - "training_time"
+    - "inference_time"
+    - "memory_usage"
+    - "model_size"
+  
+  # Параметры для логирования
+  params:
+    - "model_type"
+    - "embedding_type"
+    - "random_state"
+    - "test_size"
+  
+  # Артефакты для сохранения
+  artifacts:
+    - "confusion_matrix.png"
+    - "classification_report.json"
+    - "feature_importance.png"
+    - "training_curves.png"
+    - "model.pkl"
+    - "vectorizer.pkl"
+
+# ============================================================
+# РЕГИСТРАЦИЯ МОДЕЛЕЙ
+# ============================================================
+model_registry:
+  # Стратегия именования моделей
+  naming_pattern: "{model_type}_{embedding_type}_{timestamp}"
+  
+  # Стадии жизненного цикла
+  stages:
+    - "None"
+    - "Staging"
+    - "Production"
+    - "Archived"
+  
+  # Автоматическая регистрация лучших моделей
+  auto_register_best: true
+  
+  # Метрика для определения лучшей модели
+  best_model_metric: "f1_macro"
+  best_model_mode: "max"  # "max" или "min"
+  
+  # Теги для моделей
+  default_tags:
+    project: "NewsRank"
+    dataset: "AG News"
+    task: "classification"
+
+# ============================================================
+# СИСТЕМА СРАВНЕНИЯ
+# ============================================================
+comparison:
+  # Метрики для сравнения
+  primary_metric: "f1_macro"
+  secondary_metrics:
+    - "accuracy"
+    - "training_time"
+    - "inference_time"
+  
+  # Сортировка
+  sort_by: "f1_macro"
+  sort_order: "desc"  # "asc" или "desc"
+  
+  # Фильтры
+  min_accuracy: 0.7
+  max_training_time: 3600  # секунды
+
+# ============================================================
+# УВЕДОМЛЕНИЯ И АЛЕРТЫ
+# ============================================================
+alerts:
+  # Включить уведомления
+  enabled: false
+  
+  # Условия для алертов
+  conditions:
+    - metric: "accuracy"
+      threshold: 0.95
+      comparison: "greater"
+      message: "🎉 Модель достигла 95% accuracy!"
+    
+    - metric: "training_time"
+      threshold: 3600
+      comparison: "greater"
+      message: "⚠️ Обучение заняло больше часа!"
+
+# ============================================================
+# ИНТЕГРАЦИИ
+# ============================================================
+integrations:
+  # PostgreSQL для хранения результатов
+  postgres:
+    enabled: true
+    connection_string: "postgresql://postgres:postgres@localhost:5499/newsrank_db"
+  
+  # DVC для версионирования данных
+  dvc:
+    enabled: true
+    remote: "gdrive"
+  
+  # Prometheus для мониторинга
+  prometheus:
+    enabled: false
+    port: 8000
+
+# ============================================================
+# ПРОИЗВОДИТЕЛЬНОСТЬ
+# ============================================================
+performance:
+  # Параллелизм
+  parallel_runs: 1
+  n_jobs: -1
+  
+  # Кеширование
+  cache_predictions: true
+  cache_embeddings: true
+  
+  # Batch processing
+  batch_size: 32
+  
+  # Memory management
+  max_memory_gb: 8
+  cleanup_after_run: true
+
+# ============================================================
+# БЕЗОПАСНОСТЬ
+# ============================================================
+security:
+  # Аутентификация (для production)
+  enable_auth: false
+  
+  # Разрешенные пользователи
+  # allowed_users:
+  #   - "admin"
+  #   - "data_scientist"
+  
+  # Шифрование артефактов
+  encrypt_artifacts: false
+
+# ============================================================
+# ОТЛАДКА
+# ============================================================
+debug:
+  # Verbose режим
+  verbose: false
+  
+  # Логирование SQL запросов
+  echo_sql: false
+  
+  # Сохранение промежуточных результатов
+  save_intermediate: true
+  
+  # Профилирование
+  profile: false
+

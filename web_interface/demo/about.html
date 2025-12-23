@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О проекте - NewsRank</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-nav">
+        <a href="dashboard.html">Классификация</a>
+        <a href="results.html">Результаты</a>
+        <a href="history.html">История</a>
+        <a href="analytics.html">Аналитика</a>
+        <a href="about.html" class="active">О проекте</a>
+    </div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="neon-icon">ℹ️</div>
+                <h1>NewsRank</h1>
+                <p class="subtitle">About Project</p>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="dashboard.html">
+                    <span>🏠</span>
+                    Классификация
+                </a>
+                <a href="results.html">
+                    <span>📈</span>
+                    Результаты
+                </a>
+                <a href="history.html">
+                    <span>📜</span>
+                    История
+                </a>
+                <a href="analytics.html">
+                    <span>📊</span>
+                    Аналитика
+                </a>
+                <a href="about.html" class="active">
+                    <span>ℹ️</span>
+                    О проекте
+                </a>
+                <a href="index.html" style="margin-top: auto;">
+                    <span>🚪</span>
+                    Выход
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2>О проекте NewsRank</h2>
+                <div class="user-info">
+                    <span class="user-avatar">👤</span>
+                    <span>Пользователь</span>
+                </div>
+            </header>
+
+            <div class="about-grid">
+                <!-- Описание проекта -->
+                <div class="card about-card full-width">
+                    <div class="about-hero">
+                        <div class="neon-icon-large">🚀</div>
+                        <h2>NewsRank</h2>
+                        <p class="hero-subtitle">ML-powered система классификации и ранжирования новостей</p>
+                    </div>
+                </div>
+
+                <!-- Цель проекта -->
+                <div class="card about-card full-width">
+                    <h3>🎯 Цель проекта</h3>
+                    <p class="about-text">
+                        Создание автоматизированной системы для классификации и ранжирования новостей 
+                        с использованием современных методов машинного обучения и NLP. Система позволяет 
+                        пользователям получать точную категоризацию новостей и персонализированное 
+                        ранжирование на основе их интересов.
+                    </p>
+                </div>
+
+                <!-- Ключевые возможности -->
+                <div class="card about-card full-width">
+                    <h3>✨ Ключевые возможности</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">🤖</div>
+                            <h4>Классификация новостей</h4>
+                            <p>Автоматическое определение категории новости (World, Sports, Business, Sci/Tech) 
+                            с точностью до 96.8%</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📊</div>
+                            <h4>Интеллектуальное ранжирование</h4>
+                            <p>Персонализированное ранжирование с учетом семантической близости, 
+                            временной релевантности и разнообразия</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔗</div>
+                            <h4>Парсинг новостей</h4>
+                            <p>Автоматическое извлечение и обработка новостей из любых URL-адресов 
+                            с последующей классификацией</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎭</div>
+                            <h4>Анализ тональности</h4>
+                            <p>Определение эмоциональной окраски новостей (позитивная, негативная, нейтральная)</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🏷️</div>
+                            <h4>Извлечение сущностей</h4>
+                            <p>Автоматическое распознавание имен, мест, организаций и других сущностей (NER)</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🤖</div>
+                            <h4>LLM интеграция</h4>
+                            <p>Возможность оценки новостей с помощью больших языковых моделей 
+                            для более глубокого анализа</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Технологический стек -->
+                <div class="card about-card">
+                    <h3>🛠️ Технологический стек</h3>
+                    <div class="tech-stack">
+                        <div class="tech-category">
+                            <h4>ML & NLP</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">CatBoost</span>
+                                <span class="tech-tag">XGBoost</span>
+                                <span class="tech-tag">LightGBM</span>
+                                <span class="tech-tag">Scikit-learn</span>
+                                <span class="tech-tag">PyTorch</span>
+                                <span class="tech-tag">Transformers</span>
+                            </div>
+                        </div>
+                        <div class="tech-category">
+                            <h4>Эмбеддинги</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">BERT</span>
+                                <span class="tech-tag">Jina</span>
+                                <span class="tech-tag">E5</span>
+                                <span class="tech-tag">BGE</span>
+                                <span class="tech-tag">FastText</span>
+                                <span class="tech-tag">Word2Vec</span>
+                                <span class="tech-tag">TF-IDF</span>
+                            </div>
+                        </div>
+                        <div class="tech-category">
+                            <h4>MLOps</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">MLflow</span>
+                                <span class="tech-tag">DVC</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">FastAPI</span>
+                                <span class="tech-tag">Grafana</span>
+                                <span class="tech-tag">Prometheus</span>
+                            </div>
+                        </div>
+                        <div class="tech-category">
+                            <h4>Базы данных</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">Qdrant</span>
+                                <span class="tech-tag">ChromaDB</span>
+                                <span class="tech-tag">Redis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Архитектура -->
+                <div class="card about-card">
+                    <h3>🏗️ Архитектура системы</h3>
+                    <div class="architecture-layers">
+                        <div class="layer">
+                            <div class="layer-title">Уровень данных</div>
+                            <p>Сбор, парсинг и предобработка новостей. Версионирование с DVC</p>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-title">Уровень эмбеддингов</div>
+                            <p>Преобразование текста в векторные представления различными методами</p>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-title">Уровень моделей</div>
+                            <p>Классификация и ранжирование с использованием ансамбля моделей</p>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-title">API уровень</div>
+                            <p>FastAPI для обработки запросов и предоставления результатов</p>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-title">Мониторинг</div>
+                            <p>Отслеживание метрик, логирование и визуализация через Grafana</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Датасет -->
+                <div class="card about-card full-width">
+                    <h3>📚 Датасет</h3>
+                    <div class="dataset-info">
+                        <p class="about-text">
+                            <strong>AG's News Topic Classification Dataset</strong> — коллекция новостей 
+                            из более чем 2000 источников, классифицированных по 4 категориям:
+                        </p>
+                        <div class="category-list">
+                            <div class="category-item-about">
+                                <span class="category-icon">🌍</span>
+                                <div>
+                                    <strong>World</strong>
+                                    <p>Мировые новости, международные события</p>
+                                </div>
+                            </div>
+                            <div class="category-item-about">
+                                <span class="category-icon">⚽</span>
+                                <div>
+                                    <strong>Sports</strong>
+                                    <p>Спортивные новости и события</p>
+                                </div>
+                            </div>
+                            <div class="category-item-about">
+                                <span class="category-icon">💼</span>
+                                <div>
+                                    <strong>Business</strong>
+                                    <p>Бизнес, экономика, финансы</p>
+                                </div>
+                            </div>
+                            <div class="category-item-about">
+                                <span class="category-icon">💻</span>
+                                <div>
+                                    <strong>Sci/Tech</strong>
+                                    <p>Наука и технологии</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="dataset-stats">
+                            <strong>Размер датасета:</strong> 120,000 обучающих примеров + 7,600 тестовых<br>
+                            <strong>Источник:</strong> Kaggle - AG News Classification Dataset
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Метрики качества -->
+                <div class="card about-card full-width">
+                    <h3>📈 Результаты и метрики</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-number neon-text-cyan">96.8%</div>
+                            <div class="result-label">Accuracy лучшей модели</div>
+                            <div class="result-desc">CatBoost + BERT embeddings</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number neon-text-pink">12ms</div>
+                            <div class="result-label">Время классификации</div>
+                            <div class="result-desc">Средняя скорость inference</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number neon-text-green">0.924</div>
+                            <div class="result-label">NDCG@10</div>
+                            <div class="result-desc">Качество ранжирования</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number neon-text-yellow">7</div>
+                            <div class="result-label">Методов эмбеддингов</div>
+                            <div class="result-desc">От TF-IDF до Transformer-based</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Команда -->
+                <div class="card about-card full-width">
+                    <h3>👥 Разработка</h3>
+                    <div class="team-info">
+                        <p class="about-text">
+                            Проект разработан в рамках курсовой работы по применению методов 
+                            машинного обучения при подборе и ранжировании новостей по заданной теме.
+                        </p>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <span>Email: gladko.ro@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">💻</span>
+                                <span>GitHub: glev23</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📅</span>
+                                <span>Год: 2024-2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Будущие улучшения -->
+                <div class="card about-card full-width">
+                    <h3>🔮 Планы развития</h3>
+                    <div class="future-plans">
+                        <div class="plan-item">
+                            <span class="plan-icon">🌐</span>
+                            <div>
+                                <strong>Мультиязычность</strong>
+                                <p>Поддержка классификации новостей на разных языках</p>
+                            </div>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-icon">🎯</span>
+                            <div>
+                                <strong>Расширение категорий</strong>
+                                <p>Добавление новых категорий новостей для более точной классификации</p>
+                            </div>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-icon">📱</span>
+                            <div>
+                                <strong>Мобильное приложение</strong>
+                                <p>Разработка нативного приложения для iOS и Android</p>
+                            </div>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-icon">🤝</span>
+                            <div>
+                                <strong>API для интеграции</strong>
+                                <p>Публичный API для интеграции в сторонние сервисы</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+

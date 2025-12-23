@@ -1,0 +1,53 @@
+# DVC ignore file
+# Исключить из отслеживания DVC
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+
+# Database
+*.db
+*.sqlite
+
+# Large binary files (будут отслеживаться явно)
+# models/
+# data/processed/embeddings/
+
+# Exclude test outputs
+test_outputs/
+temp/
+

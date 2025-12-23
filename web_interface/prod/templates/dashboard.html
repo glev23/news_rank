@@ -1,0 +1,732 @@
+{% extends "base.html" %}
+
+{% block title %}NewsRank - Главная{% endblock %}
+
+{% block body_class %} class="dashboard-body"{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<!-- Навигационная панель -->
+    <nav class="demo-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('main.index') }}">Вход</a>
+            <a href="{{ url_for('main.register_page') }}">Регистрация</a>
+            <a href="{{ url_for('main.reset_page') }}">Сброс пароля</a>
+            <a href="{{ url_for('main.dashboard') }}" class="active">Главная</a>
+            <a href="{{ url_for('main.results') }}">Результаты</a>
+            <a href="{{ url_for('main.history') }}">История</a>
+            <a href="{{ url_for('main.analytics') }}">Аналитика</a>
+            <a href="{{ url_for('main.about') }}">О проекте</a>
+        </div>
+    </nav>
+
+    <!-- Анимированный фон -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="dashboard-container">
+        <!-- Заголовок -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="neon-text">
+                    <i class="fas fa-newspaper"></i>
+                    NewsRank Dashboard
+                </h1>
+                <p class="subtitle">Интеллектуальная классификация и ранжирование новостей</p>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span data-user-info="full_name" id="userName">Загрузка...</span>
+            </div>
+        </header>
+
+        <!-- Статистика -->
+        <div class="dashboard-stats">
+            <div class="stat-card-dash">
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Обработано новостей</div>
+                </div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="modelAccuracy">92.14%</div>
+                    <div class="stat-label">Точность модели</div>
+                </div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="avgTime">--</div>
+                    <div class="stat-label">Среднее время</div>
+                </div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="bestModel">LogReg + E5</div>
+                    <div class="stat-label">Лучшая модель</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Вкладки: Классификация и Ранжирование -->
+        <div class="mode-tabs-container">
+            <div class="mode-tabs">
+                <button type="button" class="mode-tab-btn active" onclick="switchMode('classification', this)">
+                    <i class="fas fa-tags"></i> Классификация
+                </button>
+                <button type="button" class="mode-tab-btn" onclick="switchMode('ranking', this)">
+                    <i class="fas fa-sort-amount-down"></i> Ранжирование
+                </button>
+            </div>
+        </div>
+
+        <!-- Основная форма -->
+        <div class="main-form-container">
+            <!-- Вкладка: Классификация -->
+            <div class="form-card mode-content active" id="classification-mode">
+                <h2><i class="fas fa-robot"></i> Классификация новости</h2>
+                
+                <form id="classificationForm" onsubmit="event.preventDefault(); classifyNews()">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-heading"></i>
+                            Заголовок новости
+                        </label>
+                        <input type="text" id="title" placeholder="Введите заголовок...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-align-left"></i>
+                            Текст новости
+                        </label>
+                        <textarea id="content" rows="6" placeholder="Введите текст новости..."></textarea>
+                    </div>
+
+                    <div class="model-selector">
+                        <label>
+                            <i class="fas fa-brain"></i>
+                            Выберите модель
+                        </label>
+                        <div class="model-grid">
+                            <label class="model-option">
+                                <input type="radio" name="model" value="logreg_e5" checked>
+                                <span class="model-card">
+                                    <i class="fas fa-award"></i>
+                                    <strong>LogReg + E5</strong>
+                                    <small>Точность: 92.7%</small>
+                                </span>
+                            </label>
+                            <label class="model-option">
+                                <input type="radio" name="model" value="llm">
+                                <span class="model-card">
+                                    <i class="fas fa-magic"></i>
+                                    <strong>Gemma 12B</strong>
+                                    <small>LLM классификация</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large" id="classifyBtn">
+                        <span id="classifyBtnText">Классифицировать</span>
+                        <i class="fas fa-arrow-right" id="classifyBtnIcon"></i>
+                        <div class="spinner" id="classifySpinner" style="display: none;"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Вкладка: Ранжирование -->
+            <div class="form-card mode-content" id="ranking-mode" style="display: none;">
+                <h2><i class="fas fa-sort-amount-down"></i> Ранжирование новостей</h2>
+                
+                <form onsubmit="event.preventDefault(); rankNews()">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-tag"></i>
+                            Выберите категорию для ранжирования
+                        </label>
+                        <select id="ranking-category" class="form-control" style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                            <option value="0">World</option>
+                            <option value="1">Sports</option>
+                            <option value="2">Business</option>
+                            <option value="3">Sci/Tech</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                            <span>
+                                <i class="fas fa-list"></i>
+                                Введите новости
+                            </span>
+                            <button type="button" class="btn-add-field" onclick="addNewsField()" title="Добавить поле">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </label>
+                        <div id="news-fields-container">
+                            <div class="news-field-wrapper">
+                                <div class="news-field-input">
+                                    <textarea class="news-input" rows="3" placeholder="Введите текст новости..."></textarea>
+                                    <button type="button" class="btn-remove-field" onclick="removeNewsField(this)" title="Удалить поле" style="display: none;">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="news-field-wrapper">
+                                <div class="news-field-input">
+                                    <textarea class="news-input" rows="3" placeholder="Введите текст новости..."></textarea>
+                                    <button type="button" class="btn-remove-field" onclick="removeNewsField(this)" title="Удалить поле">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <small class="form-hint" style="color: var(--text-muted); font-size: 0.85em; display: block; margin-top: 10px;">
+                            <i class="fas fa-info-circle"></i> Минимум 2 новости для ранжирования
+                        </small>
+                    </div>
+
+                    <div class="model-selector">
+                        <label>
+                            <i class="fas fa-brain"></i>
+                            Модель
+                        </label>
+                        <div class="model-grid">
+                            <label class="model-option">
+                                <input type="radio" name="ranking-model" value="logreg_e5" checked>
+                                <span class="model-card">
+                                    <i class="fas fa-award"></i>
+                                    <strong>LogReg + E5</strong>
+                                    <small>Точность: 92.7%</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large" id="rankBtn">
+                        <span id="rankBtnText">Ранжировать</span>
+                        <i class="fas fa-sort-amount-down" id="rankBtnIcon"></i>
+                        <div class="spinner" id="rankSpinner" style="display: none;"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Быстрые действия -->
+        <!-- <div class="quick-actions">
+                <h3><i class="fas fa-zap"></i> Быстрые действия</h3>
+                <button class="action-btn" onclick="window.location.href='{{ url_for('main.history') }}'">  
+                    <i class="fas fa-history"></i>
+                    <span>История</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-download"></i>
+                    <span>Экспорт</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Настройки</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Аналитика</span>
+                </button>
+            </div>
+        </div>
+    </div> -->
+
+    <script>
+        // Проверяем, что CustomModal доступен
+        function checkCustomModal() {
+            const modalObj = window.CustomModal || CustomModal;
+            if (typeof modalObj === 'undefined') {
+                console.error('CustomModal is not loaded!');
+                console.log('Available globals:', Object.keys(window).filter(k => k.includes('Modal')));
+                return false;
+            } else {
+                console.log('CustomModal is available:', {
+                    type: typeof modalObj,
+                    hasShow: typeof modalObj.show === 'function',
+                    isClass: modalObj.constructor && modalObj.constructor.name === 'Function'
+                });
+                return true;
+            }
+        }
+        
+        // Проверяем при загрузке страницы и после небольшой задержки
+        function initModalCheck() {
+            if (checkCustomModal()) {
+                // Тестируем модальное окно
+                console.log('Testing CustomModal with test message...');
+                setTimeout(() => {
+                    const modalObj = window.CustomModal || CustomModal;
+                    if (modalObj && typeof modalObj.show === 'function') {
+                        // Не показываем тестовое окно, просто проверяем доступность
+                        console.log('CustomModal is ready and functional');
+                    }
+                }, 500);
+            } else {
+                console.log('CustomModal not ready yet, will check again...');
+                setTimeout(initModalCheck, 200);
+            }
+        }
+        
+        // Проверяем при загрузке страницы
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(initModalCheck, 100);
+            });
+        } else {
+            setTimeout(initModalCheck, 100);
+        }
+        
+        // Загрузка информации о пользователе
+        async function loadUserInfo() {
+            const token = localStorage.getItem('access_token');
+            if (!token) return;
+            
+            try {
+                const response = await fetch('/api/auth/me', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                if (response.ok && data.user) {
+                    const user = data.user;
+                    // Сохраняем в localStorage
+                    localStorage.setItem('user', JSON.stringify(user));
+                    
+                    // Отображаем имя пользователя
+                    const userNameElement = document.getElementById('userName');
+                    if (userNameElement) {
+                        // Используем full_name, если есть, иначе username
+                        const displayName = user.full_name || user.username || user.email || 'Пользователь';
+                        userNameElement.textContent = displayName;
+                    }
+                    
+                    // Обновляем все элементы с data-user-info
+                    document.querySelectorAll('[data-user-info]').forEach(el => {
+                        const field = el.getAttribute('data-user-info');
+                        if (user[field]) {
+                            el.textContent = user[field];
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+                // Если ошибка авторизации, перенаправляем на страницу входа
+                if (error.message && error.message.includes('401')) {
+                    window.location.href = '{{ url_for("main.index") }}';
+                }
+            }
+        }
+        
+        // Загрузка статистики
+        async function loadStats() {
+            const token = localStorage.getItem('access_token');
+            if (!token) return;
+            
+            try {
+                const response = await fetch('/api/history/stats', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                if (response.ok) {
+                    document.getElementById('totalCount').textContent = data.total_classifications.toLocaleString('ru-RU');
+                    document.getElementById('avgTime').textContent = data.avg_processing_time ? `${data.avg_processing_time}s` : '--';
+                    document.getElementById('bestModel').textContent = data.best_model.replace('Logistic Regression', 'LogReg');
+                    // Точность модели остается константой
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        // Загружаем информацию о пользователе и статистику при загрузке страницы
+        loadUserInfo();
+        loadStats();
+        
+        // Инициализация кнопок удаления полей
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', updateRemoveButtons);
+        } else {
+            updateRemoveButtons();
+        }
+        
+
+        // Переключение между режимами
+        function switchMode(mode, button) {
+            // Обновляем табы
+            document.querySelectorAll('.mode-tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (button) {
+                button.classList.add('active');
+            } else {
+                // Fallback если button не передан
+                const buttons = document.querySelectorAll('.mode-tab-btn');
+                const targetBtn = mode === 'classification' ? buttons[0] : buttons[1];
+                if (targetBtn) targetBtn.classList.add('active');
+            }
+            
+            // Показываем/скрываем формы
+            const classificationForm = document.getElementById('classification-mode');
+            const rankingForm = document.getElementById('ranking-mode');
+            
+            if (mode === 'classification') {
+                if (classificationForm) {
+                    classificationForm.style.display = 'block';
+                    classificationForm.classList.add('active');
+                }
+                if (rankingForm) {
+                    rankingForm.style.display = 'none';
+                    rankingForm.classList.remove('active');
+                }
+            } else {
+                if (classificationForm) {
+                    classificationForm.style.display = 'none';
+                    classificationForm.classList.remove('active');
+                }
+                if (rankingForm) {
+                    rankingForm.style.display = 'block';
+                    rankingForm.classList.add('active');
+                }
+            }
+        }
+        
+        // Старая функция для совместимости
+        function showMode(mode) {
+            const buttons = document.querySelectorAll('.mode-tab-btn');
+            const button = mode === 'classification' ? buttons[0] : buttons[1];
+            switchMode(mode, button);
+        }
+
+        // Показать/скрыть спиннер
+        function showSpinner(spinnerId, btnId, btnTextId, btnIconId) {
+            document.getElementById(spinnerId).style.display = 'block';
+            document.getElementById(btnTextId).style.display = 'none';
+            document.getElementById(btnIconId).style.display = 'none';
+            document.getElementById(btnId).disabled = true;
+        }
+
+        function hideSpinner(spinnerId, btnId, btnTextId, btnIconId) {
+            document.getElementById(spinnerId).style.display = 'none';
+            document.getElementById(btnTextId).style.display = 'inline';
+            document.getElementById(btnIconId).style.display = 'inline';
+            document.getElementById(btnId).disabled = false;
+        }
+
+        async function classifyNews() {
+            const title = document.getElementById('title').value.trim();
+            const content = document.getElementById('content').value.trim();
+            
+            if (!title && !content) {
+                CustomModal.show(
+                    'Пожалуйста, введите заголовок или текст новости',
+                    'warning',
+                    '⚠️ Предупреждение'
+                );
+                return;
+            }
+            
+            const text = title ? `${title}. ${content}` : content;
+            const token = localStorage.getItem('access_token');
+            
+            if (!token) {
+                CustomModal.show(
+                    'Пожалуйста, войдите в систему',
+                    'error',
+                    '❌ Ошибка авторизации',
+                    () => window.location.href = '{{ url_for("main.index") }}'
+                );
+                return;
+            }
+            
+            // Получаем выбранную модель из формы классификации
+            const classificationForm = document.getElementById('classificationForm');
+            const selectedModel = classificationForm ? classificationForm.querySelector('input[name="model"]:checked') : document.querySelector('input[name="model"]:checked');
+            const model = selectedModel ? selectedModel.value : 'logreg_e5';
+            
+            console.log('Selected model:', model, 'Element:', selectedModel); // Debug
+            
+            // Показываем спиннер
+            showSpinner('classifySpinner', 'classifyBtn', 'classifyBtnText', 'classifyBtnIcon');
+            
+            try {
+                const requestBody = { 
+                    text, 
+                    model: model
+                    // use_llm больше не используется - LLM анализ только для LLM модели
+                };
+                
+                console.log('Request body:', requestBody); // Debug
+                
+                const response = await fetch('/api/classify/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+                
+                const data = await response.json();
+                
+                // Логируем ответ для отладки
+                console.log('Response data:', data);
+                console.log('Response status:', response.status);
+                
+                // Скрываем спиннер
+                hideSpinner('classifySpinner', 'classifyBtn', 'classifyBtnText', 'classifyBtnIcon');
+                
+                if (response.ok) {
+                    // Проверяем, является ли текст новостью
+                    console.log('Checking if text is news:', {
+                        success: data.success,
+                        is_news: data.is_news,
+                        has_message: !!data.message,
+                        data_keys: Object.keys(data)
+                    });
+                    
+                    // Проверяем, является ли текст новостью (проверяем оба варианта)
+                    if ((data.success === false && data.is_news === false) || data.is_news === false) {
+                        // Текст не является новостью
+                        console.log('Text is not news, showing modal');
+                        console.log('Full data:', JSON.stringify(data, null, 2));
+                        const message = data.message || data.error || 'Текст не является новостной статьей';
+                        const fullMessage = `${message}\n\nПожалуйста, введите новостную статью для классификации.`;
+                        
+                        // Показываем модальное окно
+                        console.log('Attempting to show modal with message:', fullMessage);
+                        console.log('CustomModal check:', {
+                            windowCustomModal: typeof window.CustomModal,
+                            CustomModal: typeof CustomModal,
+                            hasShow: typeof window.CustomModal !== 'undefined' && typeof window.CustomModal.show
+                        });
+                        
+                        // Функция для показа модального окна
+                        const showModal = () => {
+                            const modalObj = window.CustomModal || CustomModal;
+                            
+                            if (modalObj && typeof modalObj.show === 'function') {
+                                console.log('Calling CustomModal.show()');
+                                try {
+                                    modalObj.show(fullMessage, 'warning', 'Предупреждение');
+                                    console.log('CustomModal.show() called successfully');
+                                    
+                                    // Проверяем, что модальное окно действительно появилось
+                                    setTimeout(() => {
+                                        const modalElement = document.getElementById('custom-modal-overlay');
+                                        if (modalElement) {
+                                            console.log('Modal element found in DOM');
+                                            console.log('Modal visibility:', window.getComputedStyle(modalElement).display);
+                                        } else {
+                                            console.error('Modal element NOT found in DOM after show() call!');
+                                        }
+                                    }, 100);
+                                } catch (e) {
+                                    console.error('Error calling CustomModal.show():', e);
+                                    console.error('Error stack:', e.stack);
+                                    alert(`⚠️ ${fullMessage}`);
+                                }
+                            } else {
+                                console.error('CustomModal is not available:', {
+                                    modalObj: modalObj,
+                                    hasShow: modalObj && typeof modalObj.show
+                                });
+                                alert(`⚠️ ${fullMessage}`);
+                            }
+                        };
+                        
+                        // Пытаемся показать сразу, если доступно, иначе с небольшой задержкой
+                        if (typeof window.CustomModal !== 'undefined' || typeof CustomModal !== 'undefined') {
+                            showModal();
+                        } else {
+                            console.log('CustomModal not ready, waiting 200ms...');
+                            setTimeout(showModal, 200);
+                        }
+                        return;
+                    }
+                    
+                    if (data.success && data.result) {
+                        // Сохраняем результат в sessionStorage и переходим на страницу результатов
+                        const result = {
+                            text: text,
+                            predicted_class: data.result.predicted_class,
+                            predicted_label: data.result.predicted_label,
+                            confidence: data.result.confidence,
+                            probabilities: data.result.probabilities,
+                            model_name: data.result.model_name || 'Gemma 12B',
+                            processing_time: data.result.processing_time,
+                            llm_analysis: data.result.llm_analysis || null,
+                            llm_keywords: data.result.llm_keywords || null,
+                            timestamp: new Date().toISOString()
+                        };
+                        console.log('Saving result:', result); // Debug
+                        sessionStorage.setItem('classification_result', JSON.stringify(result));
+                        window.location.href = "{{ url_for('main.results') }}";
+                    } else {
+                        CustomModal.show(
+                            data.error || 'Ошибка классификации',
+                            'error',
+                            '❌ Ошибка'
+                        );
+                    }
+                } else {
+                    CustomModal.show(
+                        data.error || 'Ошибка классификации',
+                        'error',
+                        '❌ Ошибка'
+                    );
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                hideSpinner('classifySpinner', 'classifyBtn', 'classifyBtnText', 'classifyBtnIcon');
+                CustomModal.show(
+                    'Ошибка подключения к серверу',
+                    'error',
+                    '❌ Ошибка подключения'
+                );
+            }
+        }
+
+        // Управление динамическими полями для новостей
+        function addNewsField() {
+            const container = document.getElementById('news-fields-container');
+            const fieldWrapper = document.createElement('div');
+            fieldWrapper.className = 'news-field-wrapper';
+            fieldWrapper.innerHTML = `
+                <div class="news-field-input">
+                    <textarea class="news-input" rows="3" placeholder="Введите текст новости..."></textarea>
+                    <button type="button" class="btn-remove-field" onclick="removeNewsField(this)" title="Удалить поле">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            container.appendChild(fieldWrapper);
+            updateRemoveButtons();
+        }
+
+        function removeNewsField(button) {
+            const wrapper = button.closest('.news-field-wrapper');
+            wrapper.remove();
+            updateRemoveButtons();
+        }
+
+        function updateRemoveButtons() {
+            const fields = document.querySelectorAll('.news-field-wrapper');
+            fields.forEach((field, index) => {
+                const removeBtn = field.querySelector('.btn-remove-field');
+                // Показываем кнопку удаления только если полей больше 2
+                if (fields.length > 2) {
+                    removeBtn.style.display = 'flex';
+                } else {
+                    removeBtn.style.display = 'none';
+                }
+            });
+        }
+
+        async function rankNews() {
+            // Собираем тексты из всех полей
+            const textFields = document.querySelectorAll('.news-input');
+            const texts = Array.from(textFields)
+                .map(field => field.value.trim())
+                .filter(text => text.length > 0);
+            
+            if (texts.length < 2) {
+                CustomModal.show(
+                    'Пожалуйста, введите минимум 2 новости для ранжирования',
+                    'warning',
+                    '⚠️ Предупреждение'
+                );
+                return;
+            }
+            
+            if (texts.length > 50) {
+                CustomModal.show(
+                    'Максимум 50 новостей за раз',
+                    'warning',
+                    '⚠️ Предупреждение'
+                );
+                return;
+            }
+            
+            const category = parseInt(document.getElementById('ranking-category').value);
+            const token = localStorage.getItem('access_token');
+            
+            if (!token) {
+                CustomModal.show(
+                    'Пожалуйста, войдите в систему',
+                    'error',
+                    '❌ Ошибка авторизации',
+                    () => window.location.href = '{{ url_for("main.index") }}'
+                );
+                return;
+            }
+            
+            // Показываем спиннер
+            showSpinner('rankSpinner', 'rankBtn', 'rankBtnText', 'rankBtnIcon');
+            
+            try {
+                const response = await fetch('/api/classify/rank', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        texts: texts,
+                        category: category  // Это category_id (0-3)
+                    })
+                });
+                
+                const data = await response.json();
+                if (response.ok) {
+                    // Сохраняем результат ранжирования
+                    sessionStorage.setItem('ranking_result', JSON.stringify(data.result));
+                    window.location.href = '{{ url_for("main.results") }}?mode=ranking';
+                } else {
+                    hideSpinner('rankSpinner', 'rankBtn', 'rankBtnText', 'rankBtnIcon');
+                    CustomModal.show(
+                        data.error || 'Ошибка ранжирования',
+                        'error',
+                        '❌ Ошибка'
+                    );
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                hideSpinner('rankSpinner', 'rankBtn', 'rankBtnText', 'rankBtnIcon');
+                CustomModal.show(
+                    'Ошибка подключения к серверу',
+                    'error',
+                    '❌ Ошибка подключения'
+                );
+            }
+        }
+    </script>
+{% endblock %}

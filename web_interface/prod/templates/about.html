@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}О проекте - NewsRank{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+    <!-- Навигационная панель -->
+    <nav class="demo-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('main.index') }}">Вход</a>
+            <a href="{{ url_for('main.register_page') }}">Регистрация</a>
+            <a href="{{ url_for('main.reset_page') }}">Сброс пароля</a>
+            <a href="{{ url_for('main.dashboard') }}">Главная</a>
+            <a href="{{ url_for('main.results') }}">Результаты</a>
+            <a href="{{ url_for('main.history') }}">История</a>
+            <a href="{{ url_for('main.analytics') }}">Аналитика</a>
+            <a href="{{ url_for('main.about') }}" class="active">О проекте</a>
+        </div>
+    </nav>
+
+    <!-- Анимированный фон -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="dashboard-container">
+        <!-- Заголовок -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="neon-text">
+                    <i class="fas fa-info-circle"></i>
+                    О проекте NewsRank
+                </h1>
+            </div>
+        </header>
+
+        <div>
+                <!-- Описание проекта -->
+                <div class="result-card" style="margin-bottom: 40px;">
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">🚀</div>
+                        <h2 style="color: var(--text-primary); margin-bottom: 8px;">NewsRank</h2>
+                        <p style="color: var(--text-secondary); font-size: 1rem;">ML-powered система классификации и ранжирования новостей</p>
+                    </div>
+                </div>
+
+                <!-- Цель проекта -->
+                <div class="result-card" style="margin-bottom: 40px;">
+                    <h3>🎯 Цель проекта</h3>
+                    <p class="about-text">
+                        Разработка и исследование системы автоматической классификации и ранжирования новостей 
+                        с использованием современных методов машинного обучения и обработки естественного языка (NLP). 
+                        Проект включает сравнительный анализ различных подходов к векторному представлению текста 
+                        (от классических TF-IDF и Word2Vec до современных Transformer-based моделей) и алгоритмов 
+                        классификации (Logistic Regression, LightGBM, CatBoost). Система обеспечивает точную 
+                        категоризацию новостей по 4 классам и интеллектуальное ранжирование на основе 
+                        вероятностей принадлежности к выбранной категории.
+                    </p>
+                </div>
+
+                <!-- Ключевые возможности -->
+                <div class="result-card" style="margin-bottom: 40px;">
+                    <h3>✨ Ключевые возможности</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">🤖</div>
+                            <h4>Классификация новостей</h4>
+                            <p>Автоматическое определение категории новости (World, Sports, Business, Sci/Tech) 
+                            с точностью до 92.14% (Logistic Regression + Multilingual-E5)</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📊</div>
+                            <h4>Интеллектуальное ранжирование</h4>
+                            <p>Ранжирование новостей по релевантности к выбранной категории на основе 
+                            вероятностей классификации, полученных от обученной модели</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🤖</div>
+                            <h4>LLM интеграция</h4>
+                            <p>Gemma 12B для дополнительного анализа новостей, 
+                            извлечения ключевых слов и определения тональности текста</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📈</div>
+                            <h4>Сравнительный анализ</h4>
+                            <p>Комплексное сравнение 7 методов эмбеддингов и 3 алгоритмов классификации 
+                            с детальной оценкой метрик качества</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Технологический стек -->
+                <div class="result-card" style="margin-bottom: 40px;">
+                    <h3>🛠️ Технологический стек</h3>
+                    <div class="tech-stack">
+                        <div class="tech-category">
+                            <h4>ML & NLP</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">CatBoost</span>
+                                <span class="tech-tag">XGBoost</span>
+                                <span class="tech-tag">LightGBM</span>
+                                <span class="tech-tag">Scikit-learn</span>
+                                <span class="tech-tag">PyTorch</span>
+                                <span class="tech-tag">Transformers</span>
+                            </div>
+                        </div>
+                        <div class="tech-category">
+                            <h4>Эмбеддинги</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">BERT</span>
+                                <span class="tech-tag">Jina</span>
+                                <span class="tech-tag">E5</span>
+                                <span class="tech-tag">BGE</span>
+                                <span class="tech-tag">FastText</span>
+                                <span class="tech-tag">Word2Vec</span>
+                                <span class="tech-tag">TF-IDF</span>
+                            </div>
+                        </div>
+                        <div class="tech-category">
+                            <h4>MLOps & Инфраструктура</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">MLflow</span>
+                                <span class="tech-tag">DVC</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">Alembic</span>
+                            </div>
+                        </div>
+                        <div class="tech-category">
+                            <h4>Web & LLM</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Flask</span>
+                                <span class="tech-tag">Gemma 12B</span>
+                                <span class="tech-tag">JWT</span>
+                                <span class="tech-tag">Gunicorn</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Этапы разработки -->
+                <div class="result-card" style="margin-bottom: 40px;">
+                    <h3>🏗️ Этапы разработки</h3>
+                    <div class="architecture-layers">
+                        <div class="layer">
+                            <div class="layer-title">1. Подготовка данных</div>
+                            <p>Загрузка AG News Dataset, очистка текста, предобработка для разных типов моделей</p>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-title">2. Генерация эмбеддингов</div>
+                            <p>Создание векторных представлений текстов с использованием 7 различных методов</p>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-title">3. Обучение моделей</div>
+                            <p>Тренировка и валидация 21 комбинации моделей и эмбеддингов с логированием в MLflow</p>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-title">4. Анализ результатов</div>
+                            <p>Сравнение метрик, визуализация результатов, выбор лучшей модели</p>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-title">5. Веб-интерфейс</div>
+                            <p>Разработка Flask-приложения с Gemma 12B LLM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Датасет -->
+                <div class="result-card" style="margin-bottom: 40px;">
+                    <h3>📚 Датасет</h3>
+                    <div class="dataset-info">
+                        <p class="about-text">
+                            <strong>AG's News Topic Classification Dataset</strong> — коллекция новостей 
+                            из более чем 2000 источников, классифицированных по 4 категориям:
+                        </p>
+                        <div class="category-list">
+                            <div class="category-item-about">
+                                <span class="category-icon">🌍</span>
+                                <div>
+                                    <strong>World</strong>
+                                    <p>Мировые новости, международные события</p>
+                                </div>
+                            </div>
+                            <div class="category-item-about">
+                                <span class="category-icon">⚽</span>
+                                <div>
+                                    <strong>Sports</strong>
+                                    <p>Спортивные новости и события</p>
+                                </div>
+                            </div>
+                            <div class="category-item-about">
+                                <span class="category-icon">💼</span>
+                                <div>
+                                    <strong>Business</strong>
+                                    <p>Бизнес, экономика, финансы</p>
+                                </div>
+                            </div>
+                            <div class="category-item-about">
+                                <span class="category-icon">💻</span>
+                                <div>
+                                    <strong>Sci/Tech</strong>
+                                    <p>Наука и технологии</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="dataset-stats">
+                            <strong>Размер датасета:</strong> 120,000 обучающих примеров + 7,600 тестовых<br>
+                            <strong>Источник:</strong> Kaggle - AG News Classification Dataset
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Метрики качества -->
+                <div class="result-card" style="margin-bottom: 40px;">
+                    <h3>📈 Результаты и метрики</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-number neon-text-cyan">92.14%</div>
+                            <div class="result-label">Accuracy лучшей модели</div>
+                            <div class="result-desc">Logistic Regression + Multilingual-E5</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number neon-text-pink">120,000</div>
+                            <div class="result-label">Обучающих примеров</div>
+                            <div class="result-desc">AG News Dataset</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number neon-text-green">21</div>
+                            <div class="result-label">Комбинаций моделей</div>
+                            <div class="result-desc">Протестировано и сравнено</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-number neon-text-yellow">7</div>
+                            <div class="result-label">Методов эмбеддингов</div>
+                            <div class="result-desc">От TF-IDF до Transformer-based</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Разработка -->
+                <div class="result-card" style="margin-bottom: 40px;">
+                    <h3>👥 Разработка</h3>
+                    <div class="team-info">
+                        <p class="about-text">
+                            Проект разработан в рамках курсовой работы по применению методов 
+                            машинного обучения при подборе и ранжировании новостей по заданной теме.
+                        </p>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <span>Email: gladko.ro@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📅</span>
+                                <span>Год: 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Планы развития -->
+                <div class="result-card">
+                    <h3>🔮 Планы развития</h3>
+                    <div class="future-plans">
+                        <div class="plan-item">
+                            <span class="plan-icon">⚡</span>
+                            <div>
+                                <strong>Реальное время</strong>
+                                <p>Обработка новостей в реальном времени с использованием потоковой обработки данных</p>
+                            </div>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-icon">🎯</span>
+                            <div>
+                                <strong>Расширение категорий</strong>
+                                <p>Добавление новых категорий новостей для более точной классификации</p>
+                            </div>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-icon">📱</span>
+                            <div>
+                                <strong>Мобильное приложение</strong>
+                                <p>Разработка нативного приложения для iOS и Android</p>
+                            </div>
+                        </div>
+                        <div class="plan-item">
+                            <span class="plan-icon">🤝</span>
+                            <div>
+                                <strong>API для интеграции</strong>
+                                <p>Публичный API для интеграции в сторонние сервисы</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+{% endblock %}

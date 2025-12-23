@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsRank - История</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Навигационная панель -->
+    <nav class="demo-nav">
+        <div class="nav-links">
+            <a href="index.html">Вход</a>
+            <a href="register.html">Регистрация</a>
+            <a href="reset.html">Сброс пароля</a>
+            <a href="dashboard.html">Главная</a>
+            <a href="results.html">Результаты</a>
+            <a href="history.html" class="active">История</a>
+            <a href="analytics.html">Аналитика</a>
+            <a href="about.html">О проекте</a>
+        </div>
+    </nav>
+
+    <!-- Анимированный фон -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="dashboard-container">
+        <!-- Заголовок -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="neon-text">
+                    <i class="fas fa-history"></i>
+                    История классификаций
+                </h1>
+                <div class="header-actions">
+                    <button class="btn-secondary">
+                        <i class="fas fa-filter"></i> Фильтры
+                    </button>
+                    <button class="btn-secondary">
+                        <i class="fas fa-download"></i> Экспорт
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Фильтры -->
+        <div class="filters-panel">
+            <div class="filter-group">
+                <label><i class="fas fa-calendar"></i> Период:</label>
+                <select>
+                    <option>Последние 7 дней</option>
+                    <option>Последние 30 дней</option>
+                    <option>Всё время</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label><i class="fas fa-tags"></i> Категория:</label>
+                <select>
+                    <option>Все категории</option>
+                    <option>Business</option>
+                    <option>Science/Tech</option>
+                    <option>World</option>
+                    <option>Sports</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label><i class="fas fa-robot"></i> Модель:</label>
+                <select>
+                    <option>Все модели</option>
+                    <option>BERT</option>
+                    <option>XGBoost</option>
+                    <option>LLM</option>
+                </select>
+            </div>
+
+            <button class="btn-icon">
+                <i class="fas fa-redo"></i>
+            </button>
+        </div>
+
+        <!-- История -->
+        <div class="history-container">
+            <!-- История элемент 1 -->
+            <div class="history-item">
+                <div class="history-icon business">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="history-content">
+                    <div class="history-header">
+                        <h3>Tesla reports record quarterly profits</h3>
+                        <div class="history-badge business">Business</div>
+                    </div>
+                    <p class="history-text">
+                        Electric vehicle maker Tesla announced record-breaking quarterly earnings despite ongoing semiconductor supply...
+                    </p>
+                    <div class="history-meta">
+                        <span><i class="fas fa-percentage"></i> Confidence: 94.2%</span>
+                        <span><i class="fas fa-robot"></i> BERT</span>
+                        <span><i class="fas fa-clock"></i> 22.10.2025 18:45</span>
+                    </div>
+                </div>
+                <div class="history-actions">
+                    <button class="btn-icon" title="Просмотр">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-icon" title="Повторить">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="btn-icon" title="Удалить">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- История элемент 2 -->
+            <div class="history-item">
+                <div class="history-icon tech">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <div class="history-content">
+                    <div class="history-header">
+                        <h3>New AI breakthrough in medical diagnosis</h3>
+                        <div class="history-badge tech">Science/Tech</div>
+                    </div>
+                    <p class="history-text">
+                        Researchers develop AI system that can detect diseases with 98% accuracy using imaging technology...
+                    </p>
+                    <div class="history-meta">
+                        <span><i class="fas fa-percentage"></i> Confidence: 91.8%</span>
+                        <span><i class="fas fa-robot"></i> XGBoost</span>
+                        <span><i class="fas fa-clock"></i> 22.10.2025 16:30</span>
+                    </div>
+                </div>
+                <div class="history-actions">
+                    <button class="btn-icon" title="Просмотр">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-icon" title="Повторить">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="btn-icon" title="Удалить">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- История элемент 3 -->
+            <div class="history-item">
+                <div class="history-icon world">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="history-content">
+                    <div class="history-header">
+                        <h3>UN Climate Summit reaches historic agreement</h3>
+                        <div class="history-badge world">World</div>
+                    </div>
+                    <p class="history-text">
+                        World leaders commit to ambitious carbon reduction targets at international climate conference...
+                    </p>
+                    <div class="history-meta">
+                        <span><i class="fas fa-percentage"></i> Confidence: 89.5%</span>
+                        <span><i class="fas fa-robot"></i> BERT</span>
+                        <span><i class="fas fa-clock"></i> 22.10.2025 14:15</span>
+                    </div>
+                </div>
+                <div class="history-actions">
+                    <button class="btn-icon" title="Просмотр">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-icon" title="Повторить">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="btn-icon" title="Удалить">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- История элемент 4 -->
+            <div class="history-item">
+                <div class="history-icon sports">
+                    <i class="fas fa-football-ball"></i>
+                </div>
+                <div class="history-content">
+                    <div class="history-header">
+                        <h3>Olympic champion breaks world record</h3>
+                        <div class="history-badge sports">Sports</div>
+                    </div>
+                    <p class="history-text">
+                        Track and field athlete sets new world record in 100-meter sprint at international competition...
+                    </p>
+                    <div class="history-meta">
+                        <span><i class="fas fa-percentage"></i> Confidence: 96.7%</span>
+                        <span><i class="fas fa-robot"></i> LLM</span>
+                        <span><i class="fas fa-clock"></i> 22.10.2025 12:00</span>
+                    </div>
+                </div>
+                <div class="history-actions">
+                    <button class="btn-icon" title="Просмотр">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-icon" title="Повторить">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="btn-icon" title="Удалить">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- История элемент 5 -->
+            <div class="history-item">
+                <div class="history-icon business">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="history-content">
+                    <div class="history-header">
+                        <h3>Tech startup raises $100M Series B funding</h3>
+                        <div class="history-badge business">Business</div>
+                    </div>
+                    <p class="history-text">
+                        Silicon Valley startup secures major funding round led by prominent venture capital firms...
+                    </p>
+                    <div class="history-meta">
+                        <span><i class="fas fa-percentage"></i> Confidence: 88.3%</span>
+                        <span><i class="fas fa-robot"></i> XGBoost</span>
+                        <span><i class="fas fa-clock"></i> 21.10.2025 20:45</span>
+                    </div>
+                </div>
+                <div class="history-actions">
+                    <button class="btn-icon" title="Просмотр">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn-icon" title="Повторить">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="btn-icon" title="Удалить">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пагинация -->
+        <div class="pagination">
+            <button class="btn-icon" disabled>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span class="page-dots">...</span>
+            <button class="page-btn">10</button>
+            <button class="btn-icon">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</body>
+</html>
+

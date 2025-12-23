@@ -1,0 +1,50 @@
+{
+  "dataset": {
+    "name": "AG News",
+    "train_size": 120000,
+    "test_size": 7600,
+    "total_size": 127600,
+    "num_classes": 4,
+    "classes": [
+      "World",
+      "Sports",
+      "Business",
+      "Sci/Tech"
+    ]
+  },
+  "data_quality": {
+    "missing_values": 0,
+    "duplicates_train": 0,
+    "duplicates_test": 0
+  },
+  "class_distribution": {
+    "train": {
+      "Business": 30000,
+      "Sci/Tech": 30000,
+      "Sports": 30000,
+      "World": 30000
+    },
+    "test": {
+      "Business": 1900,
+      "Sci/Tech": 1900,
+      "Sports": 1900,
+      "World": 1900
+    },
+    "imbalance_ratio": 1.0
+  },
+  "text_statistics": {
+    "title": {
+      "mean_words": 6.784108333333333,
+      "mean_chars": 42.071508333333334,
+      "min_words": 1,
+      "max_words": 19
+    },
+    "description": {
+      "mean_words": 31.060508333333335,
+      "mean_chars": 193.38851666666667,
+      "min_words": 1,
+      "max_words": 173
+    }
+  },
+  "timestamp": "2025-12-17T21:02:30.599557"
+}

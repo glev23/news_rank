@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+
+{% block title %}Аналитика - NewsRank{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+    <!-- Навигационная панель -->
+    <nav class="demo-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('main.index') }}">Вход</a>
+            <a href="{{ url_for('main.register_page') }}">Регистрация</a>
+            <a href="{{ url_for('main.reset_page') }}">Сброс пароля</a>
+            <a href="{{ url_for('main.dashboard') }}">Главная</a>
+            <a href="{{ url_for('main.results') }}">Результаты</a>
+            <a href="{{ url_for('main.history') }}">История</a>
+            <a href="{{ url_for('main.analytics') }}" class="active">Аналитика</a>
+            <a href="{{ url_for('main.about') }}">О проекте</a>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="dashboard-container">
+        <!-- Заголовок -->
+        <header class="dashboard-header centered">
+            <div class="header-content centered">
+                <h1 class="neon-text">
+                    <i class="fas fa-chart-line"></i>
+                    Аналитика моделей
+                </h1>
+                <p style="color: var(--text-secondary); margin-top: 10px;">
+                    Результаты обучения и сравнение моделей классификации новостей
+                </p>
+            </div>
+        </header>
+
+        <!-- Основные метрики -->
+        <div class="stats-grid-analytics" style="margin-bottom: 40px;">
+            <div class="stat-card-analytics">
+                <div class="stat-icon" style="background: var(--primary-gradient);">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="bestAccuracy">--</div>
+                    <div class="stat-label">Лучшая точность</div>
+                    <div class="stat-desc" id="bestModel">--</div>
+                </div>
+            </div>
+            
+            <div class="stat-card-analytics">
+                <div class="stat-icon" style="background: var(--secondary-gradient);">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalModels">--</div>
+                    <div class="stat-label">Обучено моделей</div>
+                    <div class="stat-desc">Комбинации моделей и эмбеддингов</div>
+                </div>
+            </div>
+            
+            <div class="stat-card-analytics">
+                <div class="stat-icon" style="background: var(--success-gradient);">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="avgF1">--</div>
+                    <div class="stat-label">Средний F1-Score</div>
+                    <div class="stat-desc">По всем моделям</div>
+                </div>
+            </div>
+            
+            <div class="stat-card-analytics">
+                <div class="stat-icon" style="background: var(--warning-gradient);">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="embeddingTypes">--</div>
+                    <div class="stat-label">Типов эмбеддингов</div>
+                    <div class="stat-desc">От TF-IDF до Transformer</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Топ-5 моделей -->
+        <div class="result-card" style="margin-bottom: 40px;">
+            <h2><i class="fas fa-medal"></i> Топ-5 моделей по точности</h2>
+            <div id="topModelsContainer" style="margin-top: 20px;">
+                <!-- Будет заполнено через JavaScript -->
+            </div>
+        </div>
+
+        <!-- Графики -->
+        <div class="result-card" style="margin-bottom: 40px;">
+            <h2><i class="fas fa-chart-area"></i> Сравнение моделей по F1-Score</h2>
+            <div style="margin-top: 20px; text-align: center;">
+                <img src="{{ url_for('static', filename='visualizations/comparison_f1_macro.png') }}" 
+                     alt="F1-Score Comparison" 
+                     style="max-width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+        </div>
+
+        <div class="result-card" style="margin-bottom: 40px;">
+            <h2><i class="fas fa-chart-bar"></i> Сравнение моделей по Accuracy</h2>
+            <div style="margin-top: 20px; text-align: center;">
+                <img src="{{ url_for('static', filename='visualizations/comparison_accuracy.png') }}" 
+                     alt="Accuracy Comparison" 
+                     style="max-width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+        </div>
+
+        <div class="result-card" style="margin-bottom: 40px;">
+            <h2><i class="fas fa-project-diagram"></i> Сравнение эмбеддингов</h2>
+            <div style="margin-top: 20px; text-align: center;">
+                <img src="{{ url_for('static', filename='visualizations/comparison_by_embeddings.png') }}" 
+                     alt="Embeddings Comparison" 
+                     style="max-width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+            </div>
+        </div>
+
+        <!-- Детальная таблица -->
+        <div class="result-card">
+            <h2><i class="fas fa-table"></i> Детальные метрики</h2>
+            <div style="overflow-x: auto; margin-top: 20px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: rgba(255,255,255,0.05); border-bottom: 2px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 15px; text-align: left; color: var(--text-primary); font-weight: 600;">Модель</th>
+                            <th style="padding: 15px; text-align: left; color: var(--text-primary); font-weight: 600;">Эмбеддинг</th>
+                            <th style="padding: 15px; text-align: center; color: var(--text-primary); font-weight: 600;">Accuracy</th>
+                            <th style="padding: 15px; text-align: center; color: var(--text-primary); font-weight: 600;">F1-Score</th>
+                            <th style="padding: 15px; text-align: center; color: var(--text-primary); font-weight: 600;">Precision</th>
+                            <th style="padding: 15px; text-align: center; color: var(--text-primary); font-weight: 600;">Recall</th>
+                        </tr>
+                    </thead>
+                    <tbody id="metricsTable">
+                        <!-- Будет заполнено через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Загрузка данных о моделях
+async function loadAnalytics() {
+    try {
+        // Загружаем summary
+        const summaryResponse = await fetch('/api/analytics/summary');
+        const summaryData = await summaryResponse.json();
+        
+        if (summaryData.success) {
+            const summary = summaryData.summary;
+            
+            // Обновляем основные метрики
+            // Значения из CSV уже в процентах (92.14), не нужно умножать на 100
+            document.getElementById('bestAccuracy').textContent = summary.best_model.accuracy.toFixed(2) + '%';
+            document.getElementById('bestModel').textContent = summary.best_model.name;
+            document.getElementById('totalModels').textContent = summary.total_models;
+            document.getElementById('avgF1').textContent = summary.averages.f1.toFixed(2) + '%';
+            document.getElementById('embeddingTypes').textContent = summary.embedding_types;
+        }
+        
+        // Загружаем все модели
+        const modelsResponse = await fetch('/api/analytics/models');
+        const modelsData = await modelsResponse.json();
+        
+        if (modelsData.success) {
+            displayTopModels(modelsData.models);
+            displayMetricsTable(modelsData.models);
+        }
+        
+    } catch (error) {
+        console.error('Error loading analytics:', error);
+    }
+}
+
+function displayTopModels(models) {
+    const container = document.getElementById('topModelsContainer');
+    container.innerHTML = '';
+    
+    // Сортируем по accuracy
+    const sortedModels = [...models].sort((a, b) => b.test_accuracy - a.test_accuracy).slice(0, 5);
+    
+    // Функция для проверки размера экрана и скрытия бейджей
+    const updateAccuracyBadges = () => {
+        const isSmallScreen = window.innerWidth <= 460;
+        document.querySelectorAll('.model-accuracy-badge').forEach(badge => {
+            badge.style.display = isSmallScreen ? 'none' : 'block';
+        });
+    };
+    
+    // Обработчик изменения размера окна (один раз для всех элементов)
+    if (!window.accuracyBadgeResizeHandler) {
+        window.accuracyBadgeResizeHandler = true;
+        window.addEventListener('resize', updateAccuracyBadges);
+    }
+    
+    sortedModels.forEach((model, index) => {
+        const modelCard = document.createElement('div');
+        modelCard.style.cssText = `
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        `;
+        
+        modelCard.onmouseenter = () => {
+            modelCard.style.background = 'rgba(255, 255, 255, 0.05)';
+            modelCard.style.borderColor = 'var(--neon-blue)';
+        };
+        modelCard.onmouseleave = () => {
+            modelCard.style.background = 'rgba(255, 255, 255, 0.03)';
+            modelCard.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+        };
+        
+        const rankBadge = document.createElement('div');
+        rankBadge.style.cssText = `
+            background: var(--primary-gradient);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        `;
+        rankBadge.textContent = index + 1;
+        
+        const modelInfo = document.createElement('div');
+        modelInfo.style.cssText = 'flex: 1;';
+        modelInfo.innerHTML = `
+            <div style="font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 5px;">
+                ${model.model.replace('_', ' ').toUpperCase()} + ${model.embedding.toUpperCase()}
+            </div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                F1: ${model.test_f1_macro.toFixed(2)}% | 
+                Precision: ${model.test_precision_macro.toFixed(2)}% | 
+                Recall: ${model.test_recall_macro.toFixed(2)}%
+            </div>
+        `;
+        
+        const accuracyBadge = document.createElement('div');
+        accuracyBadge.className = 'model-accuracy-badge';
+        const isSmallScreen = window.innerWidth <= 460;
+        accuracyBadge.style.cssText = `
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: var(--neon-blue);
+            font-size: 1.3rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            display: ${isSmallScreen ? 'none' : 'block'};
+        `;
+        accuracyBadge.textContent = model.test_accuracy.toFixed(2) + '%';
+        
+        modelCard.appendChild(rankBadge);
+        modelCard.appendChild(modelInfo);
+        modelCard.appendChild(accuracyBadge);
+        container.appendChild(modelCard);
+    });
+}
+
+function displayMetricsTable(models) {
+    const tbody = document.getElementById('metricsTable');
+    tbody.innerHTML = '';
+    
+    // Сортируем по accuracy
+    const sortedModels = [...models].sort((a, b) => b.test_accuracy - a.test_accuracy);
+    
+    sortedModels.forEach((model, index) => {
+        const row = document.createElement('tr');
+        row.style.cssText = `
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        `;
+        
+        row.onmouseenter = () => {
+            row.style.background = 'rgba(255, 255, 255, 0.03)';
+        };
+        row.onmouseleave = () => {
+            row.style.background = 'transparent';
+        };
+        
+        row.innerHTML = `
+            <td style="padding: 15px; color: var(--text-primary);">${model.model.replace('_', ' ').toUpperCase()}</td>
+            <td style="padding: 15px; color: var(--text-secondary);">${model.embedding.toUpperCase()}</td>
+            <td style="padding: 15px; text-align: center; color: var(--neon-blue); font-weight: 600;">${model.test_accuracy.toFixed(2)}%</td>
+            <td style="padding: 15px; text-align: center; color: var(--neon-pink); font-weight: 600;">${model.test_f1_macro.toFixed(2)}%</td>
+            <td style="padding: 15px; text-align: center; color: var(--neon-green); font-weight: 600;">${model.test_precision_macro.toFixed(2)}%</td>
+            <td style="padding: 15px; text-align: center; color: var(--neon-yellow); font-weight: 600;">${model.test_recall_macro.toFixed(2)}%</td>
+        `;
+        
+        tbody.appendChild(row);
+    });
+}
+
+// Загружаем данные при загрузке страницы
+loadAnalytics();
+</script>
+{% endblock %}

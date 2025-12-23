@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Flask
+instance/
+.webassets-cache
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Alembic
+alembic.ini.bak
+
+# Models (большие файлы)
+models/saved/*.pkl
+!models/saved/.gitkeep
+
+# Static files (графики)
+static/visualizations/*.png
+static/visualizations/*.csv
+!static/visualizations/.gitkeep
+
+# Migrations (опционально - можно коммитить)
+# migrations/versions/*.py
+

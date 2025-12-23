@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}NewsRank - Результаты{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<!-- Навигационная панель -->
+    <nav class="demo-nav">
+        <div class="nav-links">
+            <a href="{{ url_for('main.index') }}">Вход</a>
+            <a href="{{ url_for('main.register_page') }}">Регистрация</a>
+            <a href="{{ url_for('main.reset_page') }}">Сброс пароля</a>
+            <a href="{{ url_for('main.dashboard') }}">Главная</a>
+            <a href="{{ url_for('main.results') }}" class="active">Результаты</a>
+            <a href="{{ url_for('main.history') }}">История</a>
+            <a href="{{ url_for('main.analytics') }}">Аналитика</a>
+            <a href="{{ url_for('main.about') }}">О проекте</a>
+        </div>
+    </nav>
+
+    <!-- Анимированный фон -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="dashboard-container">
+        <!-- Заголовок -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="neon-text">
+                    <i class="fas fa-chart-pie"></i>
+                    Результаты классификации
+                </h1>
+                <button class="btn-secondary" onclick="window.location.href='{{ url_for('main.dashboard') }}'">
+                    <i class="fas fa-arrow-left"></i> Назад
+                </button>
+            </div>
+        </header>
+
+        <!-- Результаты -->
+        <div class="results-container">
+            <!-- Основная классификация -->
+            <div class="result-card main-result" id="mainResult">
+                <h2><i class="fas fa-trophy"></i> Результат классификации</h2>
+                
+                <div class="classification-result">
+                    <div class="category-badge" id="categoryBadge">
+                        <i class="fas fa-newspaper"></i>
+                        <span id="categoryLabel">Загрузка...</span>
+                    </div>
+                    <div class="confidence-score">
+                        <div class="score-label">Уверенность:</div>
+                        <div class="score-value" id="confidenceValue">---%</div>
+                    </div>
+                </div>
+
+                <div class="analyzed-text">
+                    <h3>Анализируемый текст:</h3>
+                    <p class="text-preview" id="analyzedText">
+                        Загрузка...
+                    </p>
+                </div>
+
+                <div class="model-info">
+                    <div class="info-item">
+                        <i class="fas fa-robot"></i>
+                        <span id="modelName">Модель: Logistic Regression + E5</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="processingTime">Время: --s</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span id="timestamp">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Распределение вероятностей -->
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Распределение по категориям</h2>
+                
+                <div class="probability-bars" id="probabilityBars">
+                    <!-- Будет заполнено через JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Действия -->
+        <div class="result-actions">
+            <button class="btn-primary" onclick="window.location.href='{{ url_for('main.history') }}'">
+                <i class="fas fa-history"></i>
+                История
+            </button>
+            <button class="btn-secondary" onclick="window.location.href='{{ url_for('main.dashboard') }}'">
+                <i class="fas fa-redo"></i>
+                Новая классификация
+            </button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Маппинг категорий
+const categoryMap = {
+    0: { name: 'World', icon: 'fa-globe', class: 'world' },
+    1: { name: 'Sports', icon: 'fa-football-ball', class: 'sports' },
+    2: { name: 'Business', icon: 'fa-briefcase', class: 'business' },
+    3: { name: 'Sci/Tech', icon: 'fa-flask', class: 'tech' }
+};
+
+// Проверяем режим (ранжирование или классификация)
+const urlParams = new URLSearchParams(window.location.search);
+const mode = urlParams.get('mode');
+
+if (mode === 'ranking') {
+    // Режим ранжирования
+    const rankingData = sessionStorage.getItem('ranking_result');
+    if (!rankingData) {
+        alert('Нет данных для отображения');
+        window.location.href = '{{ url_for("main.dashboard") }}';
+    } else {
+        const rankingResult = JSON.parse(rankingData);
+        displayRankingResults(rankingResult);
+    }
+} else {
+    // Режим классификации
+    const resultData = sessionStorage.getItem('classification_result');
+    if (!resultData) {
+        alert('Нет данных для отображения');
+        window.location.href = '{{ url_for("main.dashboard") }}';
+    } else {
+        const result = JSON.parse(resultData);
+        displayResults(result);
+    }
+}
+
+function displayResults(data) {
+    const category = categoryMap[data.predicted_class];
+    const isLLM = data.model_name && data.model_name.includes('Gemma');
+    
+    // Обновляем заголовок
+    document.querySelector('.neon-text').innerHTML = '<i class="fas fa-chart-pie"></i> Результаты классификации';
+    
+    // Основная информация
+    document.getElementById('categoryLabel').textContent = category.name;
+    const badge = document.getElementById('categoryBadge');
+    badge.className = `category-badge ${category.class}`;
+    badge.querySelector('i').className = `fas ${category.icon}`;
+    
+    document.getElementById('confidenceValue').textContent = `${(data.confidence * 100).toFixed(1)}%`;
+    document.getElementById('analyzedText').textContent = data.text.substring(0, 300) + (data.text.length > 300 ? '...' : '');
+    document.getElementById('modelName').textContent = `Модель: ${data.model_name}`;
+    document.getElementById('processingTime').textContent = `Время: ${data.processing_time.toFixed(2)}s`;
+    document.getElementById('timestamp').textContent = new Date(data.timestamp).toLocaleString('ru-RU');
+    
+    // Распределение вероятностей
+    const probBars = document.getElementById('probabilityBars');
+    probBars.innerHTML = '';
+    
+    Object.keys(data.probabilities).forEach(classIdx => {
+        const prob = data.probabilities[classIdx];
+        const cat = categoryMap[classIdx];
+        
+        const probItem = document.createElement('div');
+        probItem.className = 'prob-item';
+        probItem.innerHTML = `
+            <div class="prob-label">
+                <i class="fas ${cat.icon}"></i>
+                ${cat.name}
+            </div>
+            <div class="prob-bar-container">
+                <div class="prob-bar ${cat.class}" style="width: ${(prob * 100).toFixed(1)}%"></div>
+                <span class="prob-value">${(prob * 100).toFixed(1)}%</span>
+            </div>
+        `;
+        probBars.appendChild(probItem);
+    });
+    
+    // Для LLM добавляем блок с пояснением
+    if (isLLM && data.llm_analysis) {
+        const resultsContainer = document.querySelector('.results-container');
+        
+        // Проверяем, нет ли уже блока с пояснением
+        let explanationCard = document.getElementById('llmExplanation');
+        if (!explanationCard) {
+            explanationCard = document.createElement('div');
+            explanationCard.id = 'llmExplanation';
+            explanationCard.className = 'result-card';
+            resultsContainer.appendChild(explanationCard);
+        }
+        
+        explanationCard.innerHTML = `
+            <h2><i class="fas fa-brain"></i> Объяснение классификации (Gemma 12B)</h2>
+            <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 20px; margin-top: 15px;">
+                <p style="color: var(--text-primary); line-height: 1.8; font-size: 1rem;">
+                    ${escapeHtml(data.llm_analysis)}
+                </p>
+            </div>
+        `;
+    } else if (!isLLM) {
+        // Удаляем блок с пояснением для ML модели
+        const explanationCard = document.getElementById('llmExplanation');
+        if (explanationCard) {
+            explanationCard.remove();
+        }
+    }
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function displayRankingResults(data) {
+    // Обновляем заголовок
+    document.querySelector('.neon-text').innerHTML = '<i class="fas fa-sort-amount-down"></i> Результаты ранжирования';
+    
+    // Скрываем основную карточку классификации
+    document.getElementById('mainResult').style.display = 'none';
+    
+    // Обновляем контейнер результатов
+    const resultsContainer = document.querySelector('.results-container');
+    resultsContainer.innerHTML = '';
+    
+    // Заголовок с информацией о категории
+    const categoryInfo = categoryMap[data.category];
+    const headerCard = document.createElement('div');
+    headerCard.className = 'result-card';
+    headerCard.innerHTML = `
+        <h2><i class="fas fa-tag"></i> Ранжирование по категории: <span class="category-badge ${categoryInfo.class}"><i class="fas ${categoryInfo.icon}"></i> ${data.category_label}</span></h2>
+        <p style="color: var(--text-secondary); margin-top: 10px;">Всего новостей: ${data.total} | Время обработки: ${data.processing_time.toFixed(2)}s</p>
+    `;
+    resultsContainer.appendChild(headerCard);
+    
+    // Список ранжированных новостей
+    const rankingCard = document.createElement('div');
+    rankingCard.className = 'result-card';
+    rankingCard.innerHTML = '<h2><i class="fas fa-list-ol"></i> Ранжированные новости</h2>';
+    
+    const rankingList = document.createElement('div');
+    rankingList.style.display = 'flex';
+    rankingList.style.flexDirection = 'column';
+    rankingList.style.gap = '15px';
+    rankingList.style.marginTop = '20px';
+    
+    data.ranked_texts.forEach((item, index) => {
+        const itemCard = document.createElement('div');
+        itemCard.style.background = 'rgba(255, 255, 255, 0.05)';
+        itemCard.style.border = '1px solid rgba(255, 255, 255, 0.1)';
+        itemCard.style.borderRadius = '12px';
+        itemCard.style.padding = '20px';
+        itemCard.style.position = 'relative';
+        
+        const rankBadge = document.createElement('div');
+        rankBadge.style.position = 'absolute';
+        rankBadge.style.top = '15px';
+        rankBadge.style.right = '15px';
+        rankBadge.style.background = 'var(--primary-gradient)';
+        rankBadge.style.color = 'white';
+        rankBadge.style.padding = '8px 15px';
+        rankBadge.style.borderRadius = '20px';
+        rankBadge.style.fontWeight = 'bold';
+        rankBadge.style.fontSize = '1.1rem';
+        rankBadge.textContent = `#${index + 1}`;
+        
+        const categoryBadge = document.createElement('span');
+        const catInfo = categoryMap[item.predicted_class];
+        categoryBadge.className = `category-badge ${catInfo.class}`;
+        categoryBadge.innerHTML = `<i class="fas ${catInfo.icon}"></i> ${item.predicted_label}`;
+        categoryBadge.style.marginRight = '10px';
+        
+        const scoreInfo = document.createElement('div');
+        scoreInfo.style.marginTop = '10px';
+        scoreInfo.style.color = 'var(--neon-blue)';
+        scoreInfo.style.fontSize = '0.9rem';
+        scoreInfo.innerHTML = `
+            <i class="fas fa-chart-line"></i> Релевантность категории "${data.category_label}": <strong>${(item.category_probability * 100).toFixed(2)}%</strong> | 
+            Уверенность: ${(item.confidence * 100).toFixed(2)}%
+        `;
+        
+        itemCard.innerHTML = `
+            ${rankBadge.outerHTML}
+            <div style="margin-right: 80px;">
+                <div style="margin-bottom: 10px;">
+                    ${categoryBadge.outerHTML}
+                </div>
+                <p style="color: var(--text-primary); line-height: 1.6; margin-bottom: 10px;">
+                    ${item.text.substring(0, 200)}${item.text.length > 200 ? '...' : ''}
+                </p>
+                ${scoreInfo.outerHTML}
+            </div>
+        `;
+        
+        rankingList.appendChild(itemCard);
+    });
+    
+    rankingCard.appendChild(rankingList);
+    resultsContainer.appendChild(rankingCard);
+    
+    // Обновляем кнопки действий
+    const actions = document.querySelector('.result-actions');
+    actions.innerHTML = `
+        <button class="btn-primary" onclick="window.location.href='{{ url_for('main.history') }}'">
+            <i class="fas fa-history"></i>
+            История
+        </button>
+        <button class="btn-secondary" onclick="window.location.href='{{ url_for('main.dashboard') }}'">
+            <i class="fas fa-redo"></i>
+            Новое ранжирование
+        </button>
+    `;
+}
+</script>
+{% endblock %}

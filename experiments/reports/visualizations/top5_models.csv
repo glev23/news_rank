@@ -1,0 +1,6 @@
+model,embedding,test_accuracy,test_f1_macro,test_precision_macro,test_recall_macro
+logistic_regression,multilingual_e5,92.14,92.13,92.15,92.14
+lightgbm,multilingual_e5,91.45,91.44,91.45,91.45
+logistic_regression,tfidf,91.36,91.33,91.34,91.36
+xgboost,multilingual_e5,91.24,91.22,91.23,91.24
+logistic_regression,bge,91.03,91.0,91.01,91.03

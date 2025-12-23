@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsRank - Результаты</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Навигационная панель -->
+    <nav class="demo-nav">
+        <div class="nav-links">
+            <a href="index.html">Вход</a>
+            <a href="register.html">Регистрация</a>
+            <a href="reset.html">Сброс пароля</a>
+            <a href="dashboard.html">Главная</a>
+            <a href="results.html" class="active">Результаты</a>
+            <a href="history.html">История</a>
+            <a href="analytics.html">Аналитика</a>
+            <a href="about.html">О проекте</a>
+        </div>
+    </nav>
+
+    <!-- Анимированный фон -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="dashboard-container">
+        <!-- Заголовок -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="neon-text">
+                    <i class="fas fa-chart-pie"></i>
+                    Результаты классификации
+                </h1>
+                <button class="btn-secondary" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-arrow-left"></i> Назад
+                </button>
+            </div>
+        </header>
+
+        <!-- Результаты -->
+        <div class="results-container">
+            <!-- Основная классификация -->
+            <div class="result-card main-result">
+                <h2><i class="fas fa-trophy"></i> Результат классификации</h2>
+                
+                <div class="classification-result">
+                    <div class="category-badge business">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Business</span>
+                    </div>
+                    <div class="confidence-score">
+                        <div class="score-label">Уверенность:</div>
+                        <div class="score-value">94.2%</div>
+                    </div>
+                </div>
+
+                <div class="analyzed-text">
+                    <h3>Анализируемый текст:</h3>
+                    <p class="text-preview">
+                        <strong>Заголовок:</strong> Tesla reports record quarterly profits amid chip shortage<br>
+                        <strong>Описание:</strong> Electric vehicle maker Tesla announced record-breaking quarterly earnings despite ongoing semiconductor supply chain challenges affecting the automotive industry...
+                    </p>
+                </div>
+
+                <div class="model-info">
+                    <div class="info-item">
+                        <i class="fas fa-robot"></i>
+                        <span>Модель: BERT + XGBoost</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Время: 0.84s</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>22.10.2025 18:45</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Распределение вероятностей -->
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Распределение по категориям</h2>
+                
+                <div class="probability-bars">
+                    <div class="prob-item">
+                        <div class="prob-label">
+                            <i class="fas fa-briefcase"></i>
+                            Business
+                        </div>
+                        <div class="prob-bar-container">
+                            <div class="prob-bar business" style="width: 94.2%"></div>
+                            <span class="prob-value">94.2%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prob-item">
+                        <div class="prob-label">
+                            <i class="fas fa-flask"></i>
+                            Science/Tech
+                        </div>
+                        <div class="prob-bar-container">
+                            <div class="prob-bar tech" style="width: 4.5%"></div>
+                            <span class="prob-value">4.5%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prob-item">
+                        <div class="prob-label">
+                            <i class="fas fa-globe"></i>
+                            World
+                        </div>
+                        <div class="prob-bar-container">
+                            <div class="prob-bar world" style="width: 0.9%"></div>
+                            <span class="prob-value">0.9%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="prob-item">
+                        <div class="prob-label">
+                            <i class="fas fa-football-ball"></i>
+                            Sports
+                        </div>
+                        <div class="prob-bar-container">
+                            <div class="prob-bar sports" style="width: 0.4%"></div>
+                            <span class="prob-value">0.4%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Похожие новости -->
+            <div class="result-card">
+                <h2><i class="fas fa-layer-group"></i> Похожие новости</h2>
+                
+                <div class="similar-news">
+                    <div class="news-item">
+                        <div class="news-icon business">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="news-content">
+                            <h4>Amazon Reports Strong Q4 Earnings</h4>
+                            <p>E-commerce giant exceeds expectations with 15% revenue growth...</p>
+                            <div class="news-meta">
+                                <span class="similarity">Similarity: 87%</span>
+                                <span class="date">20.10.2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-item">
+                        <div class="news-icon business">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="news-content">
+                            <h4>Global Markets React to Fed Decision</h4>
+                            <p>Stock markets surge following interest rate announcement...</p>
+                            <div class="news-meta">
+                                <span class="similarity">Similarity: 82%</span>
+                                <span class="date">19.10.2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-item">
+                        <div class="news-icon business">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="news-content">
+                            <h4>Tech IPOs See Record Interest</h4>
+                            <p>Multiple tech companies planning public offerings this quarter...</p>
+                            <div class="news-meta">
+                                <span class="similarity">Similarity: 79%</span>
+                                <span class="date">18.10.2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ключевые слова -->
+            <div class="result-card">
+                <h2><i class="fas fa-tags"></i> Ключевые слова</h2>
+                
+                <div class="keywords-cloud">
+                    <span class="keyword high">Tesla</span>
+                    <span class="keyword high">quarterly</span>
+                    <span class="keyword medium">profits</span>
+                    <span class="keyword high">earnings</span>
+                    <span class="keyword medium">automotive</span>
+                    <span class="keyword low">industry</span>
+                    <span class="keyword medium">electric</span>
+                    <span class="keyword low">vehicle</span>
+                    <span class="keyword medium">semiconductor</span>
+                    <span class="keyword low">supply</span>
+                    <span class="keyword high">record</span>
+                    <span class="keyword medium">chip</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Действия -->
+        <div class="result-actions">
+            <button class="btn-primary">
+                <i class="fas fa-save"></i>
+                Сохранить результат
+            </button>
+            <button class="btn-secondary">
+                <i class="fas fa-share-alt"></i>
+                Поделиться
+            </button>
+            <button class="btn-secondary">
+                <i class="fas fa-download"></i>
+                Экспорт PDF
+            </button>
+        </div>
+    </div>
+</body>
+</html>
+

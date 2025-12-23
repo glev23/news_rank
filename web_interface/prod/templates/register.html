@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}NewsRank - Регистрация{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<nav class="demo-nav">
+    <div class="nav-links">
+        <a href="{{ url_for('main.index') }}">Вход</a>
+        <a href="{{ url_for('main.register_page') }}" class="active">Регистрация</a>
+        <a href="{{ url_for('main.reset_page') }}">Сброс пароля</a>
+        <a href="{{ url_for('main.dashboard') }}">Главная</a>
+        <a href="{{ url_for('main.results') }}">Результаты</a>
+        <a href="{{ url_for('main.history') }}">История</a>
+        <a href="{{ url_for('main.analytics') }}">Аналитика</a>
+        <a href="{{ url_for('main.about') }}">О проекте</a>
+    </div>
+</nav>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="logo">
+            <i class="fas fa-user-plus neon-icon"></i>
+            <h1 class="neon-text">Регистрация</h1>
+            <p class="subtitle">Присоединяйтесь к NewsRank</p>
+        </div>
+
+        <form class="auth-form" id="registerForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstname">
+                        <i class="fas fa-user"></i>
+                        Имя
+                    </label>
+                    <input type="text" id="firstname" name="firstname" placeholder="Иван" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastname">
+                        <i class="fas fa-user"></i>
+                        Фамилия
+                    </label>
+                    <input type="text" id="lastname" name="lastname" placeholder="Иванов" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Email
+                </label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="username">
+                    <i class="fas fa-user"></i>
+                    Имя пользователя
+                </label>
+                <input type="text" id="username" name="username" placeholder="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i>
+                    Пароль
+                </label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+                <div class="password-strength">
+                    <div class="strength-bar"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">
+                    <i class="fas fa-lock"></i>
+                    Подтвердите пароль
+                </label>
+                <input type="password" id="confirm-password" placeholder="••••••••" required>
+            </div>
+
+            <div class="form-options">
+                <label class="checkbox-container">
+                    <input type="checkbox" required>
+                    <span class="checkmark"></span>
+                    Я согласен с <a href="#" class="link-neon">условиями использования</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                <span>Создать аккаунт</span>
+                <i class="fas fa-rocket"></i>
+            </button>
+
+            <div class="auth-divider">
+                <span>или регистрация через</span>
+            </div>
+
+            <div class="social-auth">
+                <button type="button" class="btn-social">
+                    <i class="fab fa-google"></i>
+                </button>
+                <button type="button" class="btn-social">
+                    <i class="fab fa-github"></i>
+                </button>
+                <button type="button" class="btn-social">
+                    <i class="fab fa-microsoft"></i>
+                </button>
+            </div>
+
+            <p class="auth-footer">
+                Уже есть аккаунт? <a href="{{ url_for('main.index') }}" class="link-neon">Войти</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    const firstname = document.getElementById('firstname').value;
+    const lastname = document.getElementById('lastname').value;
+    
+    if (password !== confirmPassword) {
+        alert('Пароли не совпадают');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                username,
+                email,
+                password,
+                full_name: `${firstname} ${lastname}`
+            })
+        });
+        
+        const data = await response.json();
+        if (response.ok) {
+            localStorage.setItem('access_token', data.access_token);
+            window.location.href = '{{ url_for("main.dashboard") }}';
+        } else {
+            alert(data.error || 'Ошибка регистрации');
+        }
+    } catch (error) {
+        alert('Ошибка подключения к серверу');
+    }
+});
+</script>
+{% endblock %}
+

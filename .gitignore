@@ -1,0 +1,12 @@
+# Project-level ignores
+/changelog/
+/docs/
+/mlruns/
+/data/
+/.venv/
+/.dvc/
+
+# Local tooling and secrets
+.cursorignore
+.env
+

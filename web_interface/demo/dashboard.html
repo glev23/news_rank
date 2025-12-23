@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsRank - Главная</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Навигационная панель -->
+    <nav class="demo-nav">
+        <div class="nav-links">
+            <a href="index.html">Вход</a>
+            <a href="register.html">Регистрация</a>
+            <a href="reset.html">Сброс пароля</a>
+            <a href="dashboard.html" class="active">Главная</a>
+            <a href="results.html">Результаты</a>
+            <a href="history.html">История</a>
+            <a href="analytics.html">Аналитика</a>
+            <a href="about.html">О проекте</a>
+        </div>
+    </nav>
+
+    <!-- Анимированный фон -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="dashboard-container">
+        <!-- Заголовок -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="neon-text">
+                    <i class="fas fa-newspaper"></i>
+                    NewsRank Dashboard
+                </h1>
+                <p class="subtitle">Интеллектуальная классификация и ранжирование новостей</p>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span>Иван Иванов</span>
+            </div>
+        </header>
+
+        <!-- Статистика -->
+        <div class="dashboard-stats">
+            <div class="stat-card-dash">
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value">1,234</div>
+                    <div class="stat-label">Обработано новостей</div>
+                </div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value">92.5%</div>
+                    <div class="stat-label">Точность</div>
+                </div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value">0.8s</div>
+                    <div class="stat-label">Среднее время</div>
+                </div>
+            </div>
+            <div class="stat-card-dash">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value">BERT</div>
+                    <div class="stat-label">Лучшая модель</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основная форма -->
+        <div class="main-form-container">
+            <div class="form-card">
+                <h2><i class="fas fa-robot"></i> Классификация новости</h2>
+                
+                <form onsubmit="event.preventDefault(); classifyNews()">
+                    <div class="input-tabs">
+                        <button type="button" class="tab-btn active" onclick="showTab('text')">
+                            <i class="fas fa-keyboard"></i> Текст
+                        </button>
+                        <button type="button" class="tab-btn" onclick="showTab('url')">
+                            <i class="fas fa-link"></i> URL
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="text-tab">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-heading"></i>
+                                Заголовок новости
+                            </label>
+                            <input type="text" id="title" placeholder="Введите заголовок...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-align-left"></i>
+                                Текст новости
+                            </label>
+                            <textarea id="content" rows="6" placeholder="Введите текст новости..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="url-tab">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-globe"></i>
+                                URL новости
+                            </label>
+                            <input type="url" id="news-url" placeholder="https://example.com/news/article">
+                        </div>
+                    </div>
+
+                    <div class="model-selector">
+                        <label>
+                            <i class="fas fa-brain"></i>
+                            Выберите модель
+                        </label>
+                        <div class="model-grid">
+                            <label class="model-option">
+                                <input type="radio" name="model" value="bert" checked>
+                                <span class="model-card">
+                                    <i class="fas fa-award"></i>
+                                    <strong>BERT</strong>
+                                    <small>Точность: 92%</small>
+                                </span>
+                            </label>
+                            <label class="model-option">
+                                <input type="radio" name="model" value="xgboost">
+                                <span class="model-card">
+                                    <i class="fas fa-bolt"></i>
+                                    <strong>XGBoost</strong>
+                                    <small>Скорость: 0.5s</small>
+                                </span>
+                            </label>
+                            <label class="model-option">
+                                <input type="radio" name="model" value="llm">
+                                <span class="model-card">
+                                    <i class="fas fa-magic"></i>
+                                    <strong>LLM</strong>
+                                    <small>GPT-4</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large">
+                        <span>Классифицировать</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="quick-actions">
+                <h3><i class="fas fa-zap"></i> Быстрые действия</h3>
+                <button class="action-btn" onclick="window.location.href='history.html'">
+                    <i class="fas fa-history"></i>
+                    <span>История</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-download"></i>
+                    <span>Экспорт</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Настройки</span>
+                </button>
+                <button class="action-btn">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Аналитика</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tab + '-tab').classList.add('active');
+            event.target.closest('.tab-btn').classList.add('active');
+        }
+
+        function classifyNews() {
+            window.location.href = 'results.html';
+        }
+    </script>
+</body>
+</html>
+
